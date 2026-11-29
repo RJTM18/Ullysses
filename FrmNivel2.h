@@ -98,7 +98,7 @@ namespace Ullyses {
 			this->pnlSpriteNivel2->Controls->Add(this->lblHP);
 			this->pnlSpriteNivel2->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->pnlSpriteNivel2->Location = System::Drawing::Point(0, 0);
-			this->pnlSpriteNivel2->Margin = System::Windows::Forms::Padding(5, 5, 5, 5);
+			this->pnlSpriteNivel2->Margin = System::Windows::Forms::Padding(5);
 			this->pnlSpriteNivel2->Name = L"pnlSpriteNivel2";
 			this->pnlSpriteNivel2->Size = System::Drawing::Size(1739, 604);
 			this->pnlSpriteNivel2->TabIndex = 0;
@@ -128,6 +128,7 @@ namespace Ullyses {
 			this->lblDialogo->Size = System::Drawing::Size(1739, 542);
 			this->lblDialogo->TabIndex = 1;
 			this->lblDialogo->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
+			this->lblDialogo->Click += gcnew System::EventHandler(this, &FrmNivel2::lblDialogo_Click);
 			// 
 			// lblHP
 			// 
@@ -281,5 +282,7 @@ namespace Ullyses {
 			if (e->KeyCode == Keys::Right || e->KeyCode == Keys::D) { if (teclaPresionada == Derecha)	teclaPresionada = Ninguno; }
 		};
 
-	};
+	private: System::Void lblDialogo_Click(System::Object^ sender, System::EventArgs^ e) {
+	}
+};
 };

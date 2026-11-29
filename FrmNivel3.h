@@ -65,8 +65,8 @@ namespace Ullyses {
             this->components = (gcnew System::ComponentModel::Container());
             this->pnlSpriteNivel3 = (gcnew System::Windows::Forms::PictureBox());
             this->pnlEstadoNivel3 = (gcnew System::Windows::Forms::Panel());
-            this->lblEstadoNivel3 = (gcnew System::Windows::Forms::Label());
             this->lblAccionNivel3 = (gcnew System::Windows::Forms::Label());
+            this->lblEstadoNivel3 = (gcnew System::Windows::Forms::Label());
             this->timer1 = (gcnew System::Windows::Forms::Timer(this->components));
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pnlSpriteNivel3))->BeginInit();
             this->pnlSpriteNivel3->SuspendLayout();
@@ -75,7 +75,8 @@ namespace Ullyses {
             // 
             // pnlSpriteNivel3
             // 
-            this->pnlSpriteNivel3->BackColor = System::Drawing::Color::FromArgb(39, 37, 53);
+            this->pnlSpriteNivel3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(39)), static_cast<System::Int32>(static_cast<System::Byte>(37)),
+                static_cast<System::Int32>(static_cast<System::Byte>(53)));
             this->pnlSpriteNivel3->Controls->Add(this->pnlEstadoNivel3);
             this->pnlSpriteNivel3->Dock = System::Windows::Forms::DockStyle::Fill;
             this->pnlSpriteNivel3->Location = System::Drawing::Point(0, 0);
@@ -83,11 +84,13 @@ namespace Ullyses {
             this->pnlSpriteNivel3->Size = System::Drawing::Size(1000, 640);
             this->pnlSpriteNivel3->TabIndex = 0;
             this->pnlSpriteNivel3->TabStop = false;
+            this->pnlSpriteNivel3->Click += gcnew System::EventHandler(this, &FrmNivel3::pnlSpriteNivel3_Click);
             this->pnlSpriteNivel3->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &FrmNivel3::dibujarNivel);
             // 
             // pnlEstadoNivel3
             // 
-            this->pnlEstadoNivel3->BackColor = System::Drawing::Color::FromArgb(25, 17, 30);
+            this->pnlEstadoNivel3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(25)), static_cast<System::Int32>(static_cast<System::Byte>(17)),
+                static_cast<System::Int32>(static_cast<System::Byte>(30)));
             this->pnlEstadoNivel3->Controls->Add(this->lblAccionNivel3);
             this->pnlEstadoNivel3->Controls->Add(this->lblEstadoNivel3);
             this->pnlEstadoNivel3->Dock = System::Windows::Forms::DockStyle::Top;
@@ -97,15 +100,6 @@ namespace Ullyses {
             this->pnlEstadoNivel3->TabIndex = 0;
             this->pnlEstadoNivel3->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &FrmNivel3::dibujarBarra);
             // 
-            // lblEstadoNivel3
-            // 
-            this->lblEstadoNivel3->AutoSize = true;
-            this->lblEstadoNivel3->Font = (gcnew System::Drawing::Font(L"Segoe UI", 15, System::Drawing::FontStyle::Bold));
-            this->lblEstadoNivel3->ForeColor = System::Drawing::Color::White;
-            this->lblEstadoNivel3->Location = System::Drawing::Point(18, 8);
-            this->lblEstadoNivel3->Name = L"lblEstadoNivel3";
-            this->lblEstadoNivel3->Text = L"PENELOPE  |  Recuerdos 0/3  |  Tiempo 120 s  |  Calma 3/3";
-            // 
             // lblAccionNivel3
             // 
             this->lblAccionNivel3->AutoSize = true;
@@ -113,7 +107,20 @@ namespace Ullyses {
             this->lblAccionNivel3->ForeColor = System::Drawing::Color::Wheat;
             this->lblAccionNivel3->Location = System::Drawing::Point(18, 43);
             this->lblAccionNivel3->Name = L"lblAccionNivel3";
+            this->lblAccionNivel3->Size = System::Drawing::Size(497, 28);
+            this->lblAccionNivel3->TabIndex = 0;
             this->lblAccionNivel3->Text = L"Flechas/WASD: mover    Espacio: alejar a Boylan (2 usos)";
+            // 
+            // lblEstadoNivel3
+            // 
+            this->lblEstadoNivel3->AutoSize = true;
+            this->lblEstadoNivel3->Font = (gcnew System::Drawing::Font(L"Segoe UI", 15, System::Drawing::FontStyle::Bold));
+            this->lblEstadoNivel3->ForeColor = System::Drawing::Color::White;
+            this->lblEstadoNivel3->Location = System::Drawing::Point(18, 8);
+            this->lblEstadoNivel3->Name = L"lblEstadoNivel3";
+            this->lblEstadoNivel3->Size = System::Drawing::Size(685, 35);
+            this->lblEstadoNivel3->TabIndex = 1;
+            this->lblEstadoNivel3->Text = L"PENELOPE  |  Recuerdos 0/3  |  Tiempo 120 s  |  Calma 3/3";
             // 
             // timer1
             // 
@@ -134,11 +141,12 @@ namespace Ullyses {
             this->Load += gcnew System::EventHandler(this, &FrmNivel3::cargarNivel);
             this->KeyDown += gcnew System::Windows::Forms::KeyEventHandler(this, &FrmNivel3::teclaAbajo);
             this->KeyUp += gcnew System::Windows::Forms::KeyEventHandler(this, &FrmNivel3::teclaArriba);
+            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pnlSpriteNivel3))->EndInit();
+            this->pnlSpriteNivel3->ResumeLayout(false);
             this->pnlEstadoNivel3->ResumeLayout(false);
             this->pnlEstadoNivel3->PerformLayout();
-            this->pnlSpriteNivel3->ResumeLayout(false);
-            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pnlSpriteNivel3))->EndInit();
             this->ResumeLayout(false);
+
         }
 #pragma endregion
         Bitmap^ cargarImagen(String^ nombre) {
@@ -476,5 +484,7 @@ namespace Ullyses {
                 else teclasActivas[tecla] = false;
             }
         }
-    };
+    private: System::Void pnlSpriteNivel3_Click(System::Object^ sender, System::EventArgs^ e) {
+    }
+};
 }
