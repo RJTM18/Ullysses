@@ -1,6 +1,7 @@
 #pragma once
 #include "Nivel2.h"
 #include "FrmNivel3.h"
+#include "Musica.h"
 
 namespace Ullyses {
 
@@ -18,12 +19,19 @@ namespace Ullyses {
 			InitializeComponent();
 			logicaNivel2 = nullptr;
 			teclaPresionada = Ninguno;
+			musicaNivel2 = gcnew Musica();
 		};
 
 	protected:
 		~FrmNivel2() {
 			if (components) { delete components; }
 			if (logicaNivel2 != nullptr) delete logicaNivel2;
+		};
+
+		//detiene la musica
+		virtual void OnFormClosed(FormClosedEventArgs^ e) override {
+			musicaNivel2->detener();
+			Form::OnFormClosed(e);
 		};
 
 	private:
@@ -45,6 +53,9 @@ namespace Ullyses {
 		//Acaso == pregunta cerrada
 		bool AcasoMostrandoDialogo; 
 		bool AcasoNivelTerminado = false;
+
+		Musica^ musicaNivel2;
+		String^ archivoMusica;
 
 		ref struct ConfiguracionPolicia {
 			int    velocidad;
@@ -176,6 +187,7 @@ namespace Ullyses {
 		}
 #pragma endregion
 		private: Bitmap^ cargarImagen(String^ name);
+		private: String^ cargarMusica(String^ musicaName);
 		private: void InicializarDialogo();		
 		private: void InicializarJuego();
 		private: void InicializarPostScene();
@@ -229,6 +241,9 @@ namespace Ullyses {
 				AcasoNivelTerminado = true;      
 				AcasoMostrandoDialogo = true;
 				AcasoNivelTerminado = true;
+
+				musicaNivel2->detener();
+
 				InicializarPostScene();
 			}
 		};

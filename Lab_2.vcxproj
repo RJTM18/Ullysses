@@ -121,7 +121,8 @@
       <EntryPointSymbol>main</EntryPointSymbol>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy /y /d /s /i "$(ProjectDir)Sprites\*.png" "$(OutDir)Sprites\" </Command>
+      <Command>xcopy /y /d /s /i "$(ProjectDir)Sprites\*.png" "$(OutDir)Sprites\"
+xcopy /y /d /i "$(ProjectDir)Musica\musica_nivel3.mp3" "$(OutDir)Musica\"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -152,6 +153,9 @@
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="FrmCreditos.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmCierre.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="FrmInstrucciones.h">
@@ -192,6 +196,7 @@
     <ClCompile Include="FrmConversacion2.cpp" />
     <ClCompile Include="FrmConversación.cpp" />
     <ClCompile Include="FrmCreditos.cpp" />
+    <ClCompile Include="FrmCierre.cpp" />
     <ClCompile Include="FrmInstrucciones.cpp" />
     <ClCompile Include="FrmMenuInicio.cpp" />
     <ClCompile Include="FrmNewJuego.cpp" />
@@ -246,7 +251,11 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmNivel3.resx">
       <DependentUpon>FrmNivel3.h</DependentUpon>
-      <LogicalName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Ullyses.FrmNivel2.resources</LogicalName>
+      <LogicalName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Ullyses.FrmNivel3.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmCierre.resx">
+      <DependentUpon>FrmCierre.h</DependentUpon>
+      <LogicalName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Ullyses.FrmCierre.resources</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

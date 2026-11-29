@@ -1,5 +1,7 @@
 ﻿#pragma once
 #include "LogicaNivel3.h"
+#include "Musica.h"
+#include "FrmCierre.h"
 
 namespace Ullyses {
     using namespace System;
@@ -14,6 +16,7 @@ namespace Ullyses {
         Bitmap^ imagenBoylan;
         Bitmap^ imagenPistas;
         Bitmap^ imagenLeopold;
+        Musica^ musicaNivel3;
         bool* teclasActivas; // Flechas; un ref class no permite bool[5] como campo.
         bool* teclasAlternas; // WASD.
         bool pausado, dialogoActivo, ePresionada, espacioPresionado, finalPendiente;
@@ -31,6 +34,7 @@ namespace Ullyses {
     public:
         FrmNivel3(void) {
             logica = nullptr;
+            musicaNivel3 = gcnew Musica();
             fondo = imagenMolly = imagenBoylan = imagenPistas = imagenLeopold = nullptr;
             teclasActivas = new bool[5];
             teclasAlternas = new bool[5];
@@ -45,10 +49,12 @@ namespace Ullyses {
             esperandoSoltar = false;
             avisoReto = L"";
             InitializeComponent();
+            this->FormClosed += gcnew FormClosedEventHandler(this, &FrmNivel3::cerrarMusica);
         }
     protected:
         ~FrmNivel3() {
             timer1->Stop();
+            musicaNivel3->detener();
             delete[] teclasActivas;
             delete[] teclasAlternas;
             delete logica;
@@ -164,6 +170,9 @@ namespace Ullyses {
                 logica = new LogicaNivel3(imagenMolly->Width, imagenMolly->Height,
                                           imagenBoylan->Width, imagenBoylan->Height,
                                           imagenLeopold->Width, imagenLeopold->Height);
+                String^ rutaMusica = Path::Combine(Application::StartupPath,
+                                                   L"Musica\\musica_nivel3.mp3");
+                musicaNivel3->reproducir(rutaMusica);
                 pnlEstadoNivel3->Invalidate();
             } catch (Exception^ ex) {
                 textoPantalla = ex->Message;
@@ -177,6 +186,9 @@ namespace Ullyses {
                 L"cuatro flechas. Boylan te persigue; Espacio lo aleja dos veces. "
                 L"Habla con Leopold (E) y gana 100 de confianza.\n\n"
                 L"Presiona Enter para comenzar.");
+        }
+        void cerrarMusica(Object^ sender, FormClosedEventArgs^ e) {
+            musicaNivel3->detener();
         }
         Direccion direccionActual() {
             if (teclasActivas[Arriba] || teclasAlternas[Arriba]) return Arriba;
@@ -204,10 +216,22 @@ namespace Ullyses {
             }
             esperandoSoltar = false; pausado = false;
             if (finalPendiente) {
-                this->DialogResult = logica != nullptr && logica->gano()
-                    ? System::Windows::Forms::DialogResult::OK
-                    : System::Windows::Forms::DialogResult::Cancel;
-                this->Close(); return;
+                if (logica != nullptr && logica->gano()) {
+                    timer1->Stop();
+                    musicaNivel3->detener();
+                    this->Hide();
+                    FrmCierre^ cierre = gcnew FrmCierre();
+                    System::Windows::Forms::DialogResult resultado = cierre->ShowDialog();
+                    delete cierre;
+                    this->DialogResult = resultado == System::Windows::Forms::DialogResult::OK
+                        ? System::Windows::Forms::DialogResult::OK
+                        : System::Windows::Forms::DialogResult::Cancel;
+                    this->Close();
+                } else {
+                    this->DialogResult = System::Windows::Forms::DialogResult::Cancel;
+                    this->Close();
+                }
+                return;
             }
             logica->reanudarTiempo();
             timer1->Start(); pnlSpriteNivel3->Invalidate();
@@ -271,7 +295,8 @@ namespace Ullyses {
             if (logica->gano()) {
                 finalPendiente = true;
                 mostrarTexto(L"Molly recupera su voz. Boylan deja de ser solo un enemigo, "
-                    L"y Leopold escucha una historia que no puede contar por ella.\nYOU WIN\nEnter: volver al menu.");
+                    L"y Leopold escucha una historia que no puede contar por ella.\n"
+                    L"Enter: continuar a la reflexion final.");
                 return;
             }
         }

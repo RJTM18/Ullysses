@@ -7,7 +7,16 @@ namespace Ullyses {
 		if (!File::Exists(ruta)) ruta = name;
 		return gcnew Bitmap(ruta);
 	};
+
+	String^ FrmNivel2::cargarMusica(String^ archivoMusica) {
+		String^ rutaMusica = Path::Combine(Application::StartupPath, archivoMusica);
+		if (!File::Exists(rutaMusica)) rutaMusica = archivoMusica;
+		return rutaMusica;
+	};
 	
+
+
+
 	void FrmNivel2::InicializarDialogo() {
 		dialogo = L"Cap\u00EDtulo 15: Circo\r\n"
 			L"Despu\u00E9s del altercado en el hotel, Stephen sale disparado de este.\r\n"
@@ -352,6 +361,11 @@ namespace Ullyses {
 		logicaNivel2->actualizarCamara();
 
 		teclaPresionada = Ninguno;
+
+		// Música de fondo
+		archivoMusica = cargarMusica("Musica\\Run!.mp3");
+
+		musicaNivel2->reproducir(archivoMusica);
 
 		timerGame->Enabled = true; // Habilitar el temporizador del juego
 		lblDialogo->Visible = false; // Ocultar el diálogo
