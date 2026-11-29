@@ -27,7 +27,7 @@ public:
 		if (stephen == nullptr) return;
 
 		Rectangle r = stephen->getRectangle();
-		int centroY = r.Y + r.Height / 2;                  // centro de Stephen en MUNDO
+		int centroY = r.Y + r.Height / 2;                  // centro de Stephen en nivel
 		int objetivo = centroY - altoPantallaSprite / 2;   // camaraY que lo deja centrado
 
 		int camaraMax = alturaNivel - altoPantallaSprite;    // límite inferior del mapa
@@ -54,12 +54,10 @@ public:
 	void aplicarCamara(Graphics^ g) { g->TranslateTransform(0.0f, (float)(-camaraY)); };
 	void quitarCamara(Graphics^ g) { g->ResetTransform(); };
 
-	// ---------------------------- META (parte superior) ----------------------------
-	// Aún NO se usa: la llamada está comentada en FrmNivel2::Timer1_tick.
+	
 	void setMetaY(int y) { metaY = y; }
 	bool stephenLlegoALaMeta() { return stephen != nullptr && stephen->getY() <= metaY; }
-	// ------------------------------------------------------------------------------
-
+	
 	void crearStephen(int x, int y, int widthSpriteSheet, int heightSpriteSheet, int rows, int columns, int speed, double scale) {
 		stephen = new Stephen(x, y, widthSpriteSheet, heightSpriteSheet, rows, columns, speed, scale);
 	};
@@ -118,7 +116,6 @@ public:
 	//Mientras que el contador esté subiendo, este puede reiniciarse en el caso de que el jugador vuelva a pactar con una entidad.
 	//En el caso de llegar a 90, se vuelve a cero y de ahí no se suman más.
 
-
 	void impactoJugadorConEntidad() {
 		//si alguno de ellos recibio un impacto, 
 		if (stephen->getRecibioImpactoPrevio() || leopold->getRecibioImpactoPrevio()) stephen->sumarTicks();
@@ -134,7 +131,7 @@ public:
 		};
 	};
 
-	//El tick tiene que comenzar desde el impacto.
+	//El tick++  tiene que comenzar desde el impacto.
 
 	void setStephenPuntosVida(int puntosDeVida) { stephen->setPuntosVida(puntosDeVida); }
 	int getStephenPuntosVida() { return stephen->getPuntosVida(); }

@@ -139,7 +139,6 @@ namespace Ullyses {
 			this->lblDialogo->Size = System::Drawing::Size(1739, 542);
 			this->lblDialogo->TabIndex = 1;
 			this->lblDialogo->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
-			this->lblDialogo->Click += gcnew System::EventHandler(this, &FrmNivel2::lblDialogo_Click);
 			// 
 			// lblHP
 			// 
@@ -296,8 +295,5 @@ namespace Ullyses {
 			if (e->KeyCode == Keys::Left || e->KeyCode == Keys::A) { if (teclaPresionada == Izquierda) teclaPresionada = Ninguno; }
 			if (e->KeyCode == Keys::Right || e->KeyCode == Keys::D) { if (teclaPresionada == Derecha)	teclaPresionada = Ninguno; }
 		};
-
-	private: System::Void lblDialogo_Click(System::Object^ sender, System::EventArgs^ e) {
-	}
-};
+	};
 };

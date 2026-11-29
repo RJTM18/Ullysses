@@ -44,7 +44,7 @@
     <ClInclude Include="Nivel2.h">
       <Filter>Header Files\Logica</Filter>
     </ClInclude>
-    <ClInclude Include="LogicaNivel3.h">
+    <ClInclude Include="Nivel3.h">
       <Filter>Header Files\Logica</Filter>
     </ClInclude>
     <ClInclude Include="Sprite.h">
@@ -110,6 +110,9 @@
     <ClInclude Include="Musica.h">
       <Filter>Header Files\Logica</Filter>
     </ClInclude>
+    <ClInclude Include="GestorParametros.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -156,5 +159,8 @@
     <Image Include="app.ico">
       <Filter>Resource Files</Filter>
     </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="parameters.txt" />
   </ItemGroup>
 </Project>

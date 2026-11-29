@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "LogicaNivel3.h"
+#include "Nivel3.h"
 #include "Musica.h"
 #include "FrmCierre.h"
 
