@@ -26,6 +26,7 @@ namespace Ullyses {
 		FrmConversacion2(void)
 		{
 			InitializeComponent();
+
 			//
 			//TODO: agregar código de constructor aquí
 			//
@@ -220,9 +221,9 @@ private: System::Void FrmConversacion2_Load(System::Object^ sender, System::Even
 	this->BackgroundImageLayout = ImageLayout::Stretch;
 	
 	
-	dialogo = L"Leopold, hace tiempo que algo cambio entre nosotros.\n"
-		L"Desde que perdimos a Rudy, ya nada fue igual.\n"
-		L"Dime, ¿aun recuerdas lo que sentiamos antes?";
+	dialogo = L"Leopold, hace tiempo que ya no somos los mismos.\n"
+		L"He buscado en otro hombre lo que ya no encuentro en ti.\n"
+		L"Dime, \u00BFa\u00FAn queda algo entre nosotros?";
 
 	indiceDialogo = 0;
 	respuesta = 0;
@@ -231,11 +232,11 @@ private: System::Void FrmConversacion2_Load(System::Object^ sender, System::Even
 	lblMolly->Visible = true;
 	lblMolly->TextAlign = ContentAlignment::MiddleCenter;
 
-	btnRespuesta1->Text = L"Quiza nunca logre encajar.";
+	btnRespuesta1->Text = L"Quiz\u00E1 nunca fui suficiente para ti.";
 
-	btnRespuesta2->Text = L"No quiero discutir contigo.";
+	btnRespuesta2->Text = L"No s\u00E9 qu\u00E9 queda entre nosotros.";
 
-	btnRespuesta3->Text = L"No necesito tu aprobacion para pertenecer.";
+	btnRespuesta3->Text = L"A\u00FAn me duele, pero no quiero perderme a m\u00ED mismo.";
 
 	btnRespuesta1->Visible = false;
 	btnRespuesta2->Visible = false;

@@ -20,17 +20,31 @@ namespace Ullyses {
 		FrmInstrucciones(void)
 		{
 			InitializeComponent();
-			label1->Parent = pictureBox1;
-			label1->BackColor = Color::Transparent;
-			label1->BringToFront();
-			label1->Location = Point(425, 70);
-			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
+			this->WindowState = FormWindowState::Maximized;
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::None;
-			//
-			//TODO: Add the constructor code here
-			//
+
+			pictureBox1->SizeMode = PictureBoxSizeMode::StretchImage;
+
+			// Configurar imagenes y textos
+			configurar(picBotones, 170, 170);
+			configurar(picMouse, 750, 170);
+			configurar(label1, 380, 70);
+			configurar(label2, 50, 420);
+			configurar(label3, 630, 420);
+
+			label2->Size = Drawing::Size(500, 400);
+			label3->Size = Drawing::Size(500, 400);
+
+			label2->TextAlign = ContentAlignment::TopCenter;
+			label3->TextAlign = ContentAlignment::TopCenter;
 		}
 
+		void configurar(Control^ control, int x, int y)
+		{
+			control->Parent = pictureBox1;
+			control->BackColor = Color::Transparent;
+			control->Location = Point(x, y);
+		}
 	protected:
 		/// <summary>
 		/// Clean up any resources being used.
@@ -46,6 +60,12 @@ namespace Ullyses {
 	protected:
 	private: System::Windows::Forms::Label^ label1;
 	private: System::Windows::Forms::Panel^ panel1;
+	private: System::Windows::Forms::PictureBox^ picBotones;
+	private: System::Windows::Forms::Label^ label2;
+	private: System::Windows::Forms::Label^ label3;
+	private: System::Windows::Forms::PictureBox^ picMouse;
+
+
 
 
 
@@ -68,8 +88,14 @@ namespace Ullyses {
 			this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
 			this->label1 = (gcnew System::Windows::Forms::Label());
 			this->panel1 = (gcnew System::Windows::Forms::Panel());
+			this->label3 = (gcnew System::Windows::Forms::Label());
+			this->picMouse = (gcnew System::Windows::Forms::PictureBox());
+			this->label2 = (gcnew System::Windows::Forms::Label());
+			this->picBotones = (gcnew System::Windows::Forms::PictureBox());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
 			this->panel1->SuspendLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picMouse))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picBotones))->BeginInit();
 			this->SuspendLayout();
 			// 
 			// pictureBox1
@@ -96,6 +122,10 @@ namespace Ullyses {
 			// 
 			// panel1
 			// 
+			this->panel1->Controls->Add(this->label3);
+			this->panel1->Controls->Add(this->picMouse);
+			this->panel1->Controls->Add(this->label2);
+			this->panel1->Controls->Add(this->picBotones);
 			this->panel1->Controls->Add(this->label1);
 			this->panel1->Controls->Add(this->pictureBox1);
 			this->panel1->Location = System::Drawing::Point(-3, -5);
@@ -104,6 +134,48 @@ namespace Ullyses {
 			this->panel1->Size = System::Drawing::Size(1822, 1098);
 			this->panel1->TabIndex = 0;
 			this->panel1->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &FrmInstrucciones::panel1_Paint);
+			// 
+			// label3
+			// 
+			this->label3->Font = (gcnew System::Drawing::Font(L"Garamond", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label3->Location = System::Drawing::Point(864, 413);
+			this->label3->Name = L"label3";
+			this->label3->Size = System::Drawing::Size(310, 425);
+			this->label3->TabIndex = 5;
+			this->label3->Text = resources->GetString(L"label3.Text");
+			// 
+			// picMouse
+			// 
+			this->picMouse->BackColor = System::Drawing::Color::Transparent;
+			this->picMouse->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"picMouse.Image")));
+			this->picMouse->Location = System::Drawing::Point(888, 183);
+			this->picMouse->Name = L"picMouse";
+			this->picMouse->Size = System::Drawing::Size(237, 213);
+			this->picMouse->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
+			this->picMouse->TabIndex = 4;
+			this->picMouse->TabStop = false;
+			// 
+			// label2
+			// 
+			this->label2->Font = (gcnew System::Drawing::Font(L"Garamond", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label2->Location = System::Drawing::Point(400, 413);
+			this->label2->Name = L"label2";
+			this->label2->Size = System::Drawing::Size(310, 456);
+			this->label2->TabIndex = 3;
+			this->label2->Text = resources->GetString(L"label2.Text");
+			// 
+			// picBotones
+			// 
+			this->picBotones->BackColor = System::Drawing::Color::Transparent;
+			this->picBotones->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"picBotones.Image")));
+			this->picBotones->Location = System::Drawing::Point(406, 183);
+			this->picBotones->Name = L"picBotones";
+			this->picBotones->Size = System::Drawing::Size(237, 213);
+			this->picBotones->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
+			this->picBotones->TabIndex = 2;
+			this->picBotones->TabStop = false;
 			// 
 			// FrmInstrucciones
 			// 
@@ -118,6 +190,8 @@ namespace Ullyses {
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
 			this->panel1->ResumeLayout(false);
 			this->panel1->PerformLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picMouse))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picBotones))->EndInit();
 			this->ResumeLayout(false);
 
 		}
