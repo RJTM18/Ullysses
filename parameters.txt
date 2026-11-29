@@ -14,3 +14,14 @@ velocidad de policías: rango(0, 100)
 Nª columnas todos los sprites: 8
 Nª filas todos los sprites: 4
  // después de llegar a la meta: lblDialogo->Height = 130;
+
+//Nivel3
+TiempoInicialNivel3 120
+CalmaIniciaNivel3 3
+ConfianzaInicialNivel3 0
+ConfianzaObjetivoNivel3 100
+CantidadRecuerdosNivel3 3
+UsosVozNivel3 2
+EsperaVozNivel3 7
+VelocidadBoylanCon1Recuerdo 3
+VelocidadBoylanCon2Recuerdos 4
