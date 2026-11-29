@@ -58,8 +58,8 @@ public:
 	};
 
 	void animar(Direccion dirreccionPolicia) {
-		if (dirreccionPolicia == Arriba)	indiceY = 0;
-		if (dirreccionPolicia == Abajo)		indiceY = 1;
+		if (dirreccionPolicia == Abajo)		indiceY = 0;
+		if (dirreccionPolicia == Arriba)	indiceY = 1;
 		if (dirreccionPolicia == Izquierda)	indiceY = 2;
 		if (dirreccionPolicia == Derecha)	indiceY = 3;
 

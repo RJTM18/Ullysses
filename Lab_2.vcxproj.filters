@@ -104,6 +104,9 @@
     <ClInclude Include="HistorialCamino.h">
       <Filter>Header Files\Logica</Filter>
     </ClInclude>
+    <ClInclude Include="Musica.h">
+      <Filter>Header Files\Logica</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
