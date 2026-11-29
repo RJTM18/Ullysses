@@ -9,7 +9,7 @@ class Nivel1
 private:
     //punto interno de leopold, su confianza
     int NivelConfianza;
-
+    int MetrosObjetivo;
     int MetrosLogrados;
     int contadorMovimientos;
     int proteccion;
@@ -21,9 +21,10 @@ private:
     vector<AntiSemita*> antisemita;
 
 public:
-    Nivel1(int NivelConfianza, int metros, int anchoPantalla, int altoPantalla)
+    Nivel1(int NivelConfianza, int metros, int anchoPantalla, int altoPantalla, int objetivo = 600)
         : NivelConfianza(NivelConfianza),
         MetrosLogrados(metros),
+        MetrosObjetivo(objetivo),
         contadorMovimientos(0),
         proteccion(0),
         ConversacionRealizada(false),
@@ -99,7 +100,7 @@ public:
     int  getConfianza() { return NivelConfianza; }
     int  metros() { return MetrosLogrados; }
     bool perdio() { return NivelConfianza <= 0; }
-    bool gano() { return MetrosLogrados >= 600; }
+    bool gano() { return MetrosLogrados >= MetrosObjetivo; }
     void PerderNivelConfianza(int cantidad = 10) {
         NivelConfianza -= cantidad;
         if (NivelConfianza < 0) NivelConfianza = 0;

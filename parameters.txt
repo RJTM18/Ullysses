@@ -1,0 +1,9 @@
+ConfianzaInicial 100
+MetrosIniciales 0
+MetrosObjetivo 600
+VelocidadLeopold 20
+CantidadCarros 3
+CantidadAntisemitas 3
+DanioColision 10
+Conversacion1 200
+Conversacion2 450

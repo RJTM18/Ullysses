@@ -4,6 +4,7 @@
 #include "FrmConversacion2.h"
 #include "GestorPuntajes.h"
 #include "Puntuacion.h"
+#include "GestorParametros.h"
 namespace Ullyses {
 
 	using namespace System;
@@ -294,11 +295,30 @@ namespace Ullyses {
 		   }
 
 	private: System::Void FrmJuego_Load(System::Object^ sender, System::EventArgs^ e) {
+		//sirve para poder leer los parametros del videojuego
+		GestorParametros parametros;
+
+		if (!parametros.leer()) {
+			MessageBox::Show("Error al leer PARAMETERS.txt");
+			this->Close();
+			return;
+		}
+
+		if (!parametros.escribir()) {
+			MessageBox::Show("Error al escribir PARAMETERS.txt");
+			this->Close();
+			return;
+		}
+
 		musica = gcnew System::Media::SoundPlayer("Musica\\Waterflame-Field-of-Ambush.wav");
 		musica->PlayLooping();
 
 		if (pnlSpriteScreen->Width <= 0 || pnlSpriteScreen->Height <= 0) return;
-		if (juego == nullptr) juego = new Nivel1(100, 0, pnlSpriteScreen->Width, pnlSpriteScreen->Height);
+		if (juego == nullptr)
+			juego = new Nivel1(parametros.getConfianza(), 0,
+				pnlSpriteScreen->Width,
+				pnlSpriteScreen->Height,
+				parametros.getMetrosObjetivo());
 
 		altoPantallaSprite = pnlSpriteScreen->Height;
 
@@ -321,7 +341,7 @@ namespace Ullyses {
 		
 		int carriles[3] = { 470, 600, 800 };
 
-		for (int i = 0; i < 3; i++)
+		for (int i = 0; i < parametros.getCantidadCarros(); i++)
 		{
 			juego->crearCarro(
 				pnlSpriteScreen->Width + i * 500 + rand() % 400,
@@ -330,7 +350,10 @@ namespace Ullyses {
 				AutoNegro->Height,
 				4, 4, 35 + rand() % 21, 0.8
 			);
+		}
 
+		for (int i = 0; i < parametros.getCantidadAntisemitas(); i++)
+		{
 			juego->crearAntisemita(
 				pnlSpriteScreen->Width + i * 250 + rand() % 400,
 				carriles[rand() % 3],

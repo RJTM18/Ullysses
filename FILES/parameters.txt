@@ -1,0 +1,5 @@
+ConfianzaInicial 100
+VelocidadLeopold 20
+CantidadCarros 3
+CantidadAntisemitas 3
+MetrosObjetivo 600
