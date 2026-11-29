@@ -10,10 +10,10 @@ private:
 	[DllImport("winmm.dll", CharSet = CharSet::Unicode)]
 		static int mciSendString(String^ comando, StringBuilder^ retorno, int largo, IntPtr callback);
 
-	bool sonando;
+	bool AcasoMusicaEstaSonando;
 
 public:
-	Musica() { sonando = false; }
+	Musica() { AcasoMusicaEstaSonando = false; }
 
 	void reproducir(String^ archivo) {
 		detener();
@@ -24,21 +24,21 @@ public:
 		mciSendString("open \"" + ruta + "\" type mpegvideo alias musicafondo", nullptr, 0, IntPtr::Zero);
 		mciSendString("setaudio musicafondo volume to 350", nullptr, 0, IntPtr::Zero);
 		mciSendString("play musicafondo repeat", nullptr, 0, IntPtr::Zero);
-		sonando = true;
+		AcasoMusicaEstaSonando = true;
 	};
 
 	void pausar() {
-		if (sonando) mciSendString("pause musicafondo", nullptr, 0, IntPtr::Zero);
+		if (AcasoMusicaEstaSonando) mciSendString("pause musicafondo", nullptr, 0, IntPtr::Zero);
 	};
 
 	void continuar() {
-		if (sonando) mciSendString("resume musicafondo", nullptr, 0, IntPtr::Zero);
+		if (AcasoMusicaEstaSonando) mciSendString("resume musicafondo", nullptr, 0, IntPtr::Zero);
 	};
 
 	void detener() {
-		if (!sonando) return;
+		if (!AcasoMusicaEstaSonando) return;
 		mciSendString("stop musicafondo", nullptr, 0, IntPtr::Zero);
 		mciSendString("close musicafondo", nullptr, 0, IntPtr::Zero);
-		sonando = false;
+		AcasoMusicaEstaSonando = false;
 	};
 };
