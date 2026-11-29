@@ -24,6 +24,7 @@ namespace  Ullyses {
 		FrmConversacion(void)
 		{
 			InitializeComponent();
+			
 		}
 
 		int getRespuesta() {
@@ -184,6 +185,7 @@ namespace  Ullyses {
 			this->pictureBox1->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
 			this->pictureBox1->TabIndex = 7;
 			this->pictureBox1->TabStop = false;
+			this->pictureBox1->Click += gcnew System::EventHandler(this, &FrmConversacion::pictureBox1_Click);
 			// 
 			// FrmConversacion
 			// 
@@ -280,6 +282,8 @@ private: System::Void btnRespuesta2_Click(System::Object^ sender, System::EventA
 private: System::Void btnRespuesta3_Click(System::Object^ sender, System::EventArgs^ e) {
 	respuesta = 3;
 	this->Close();
+}
+private: System::Void pictureBox1_Click(System::Object^ sender, System::EventArgs^ e) {
 }
 };
 }

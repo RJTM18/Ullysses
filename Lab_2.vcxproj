@@ -170,6 +170,7 @@ xcopy /y /d /s /i "$(ProjectDir)Musica\*.*" "$(OutDir)Musica\"</Command>
     <ClInclude Include="FrmNivel3.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="GestorParametros.h" />
     <ClInclude Include="GestorPuntajes.h" />
     <ClInclude Include="HistorialCamino.h" />
     <ClInclude Include="Leopold.h" />
@@ -248,6 +249,9 @@ xcopy /y /d /s /i "$(ProjectDir)Musica\*.*" "$(OutDir)Musica\"</Command>
       <DependentUpon>FrmNivel3.h</DependentUpon>
       <LogicalName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Ullyses.FrmNivel2.resources</LogicalName>
     </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="parameters.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

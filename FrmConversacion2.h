@@ -26,7 +26,14 @@ namespace Ullyses {
 		FrmConversacion2(void)
 		{
 			InitializeComponent();
+			Point posicionNombre = label1->Location;
+			Point posicionDialogo = lblMolly->Location;
 
+			label1->Parent = pictureBox1;
+			label1->Location = posicionNombre - Drawing::Size(pictureBox1->Location);
+
+			lblMolly->Parent = pictureBox1;
+			lblMolly->Location = posicionDialogo - Drawing::Size(pictureBox1->Location);
 			//
 			//TODO: agregar código de constructor aquí
 			//
@@ -120,7 +127,7 @@ namespace Ullyses {
 			this->lblMolly->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 16.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lblMolly->ForeColor = System::Drawing::SystemColors::ActiveCaptionText;
-			this->lblMolly->Location = System::Drawing::Point(639, 564);
+			this->lblMolly->Location = System::Drawing::Point(624, 552);
 			this->lblMolly->Name = L"lblMolly";
 			this->lblMolly->Size = System::Drawing::Size(98, 32);
 			this->lblMolly->TabIndex = 2;
