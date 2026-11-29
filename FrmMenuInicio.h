@@ -259,7 +259,10 @@ namespace Ullyses {
 				if (nivel2->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
 
 					FrmNivel3^ nivel3 = gcnew FrmNivel3();
-					nivel3->ShowDialog();
+					if (nivel3->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+						Application::Exit();
+						return;
+					}
 				}
 			}
 

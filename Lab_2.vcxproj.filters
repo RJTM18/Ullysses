@@ -56,6 +56,9 @@
     <ClInclude Include="FrmCreditos.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="FrmCierre.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="FrmNivel2.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -128,6 +131,9 @@
       <Filter>Source Files\Funciones Forms</Filter>
     </ClCompile>
     <ClCompile Include="FrmCreditos.cpp">
+      <Filter>Source Files\Funciones Forms</Filter>
+    </ClCompile>
+    <ClCompile Include="FrmCierre.cpp">
       <Filter>Source Files\Funciones Forms</Filter>
     </ClCompile>
     <ClCompile Include="FrmMenuInicio.cpp">
