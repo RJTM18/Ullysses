@@ -31,7 +31,7 @@ namespace Ullyses {
 		lblHP->Visible = true;
 
 		stephen = cargarImagen("Sprites\\StephenDedalus.png");
-		leopold = cargarImagen("Sprites\\Leopold.png");
+		leopold = cargarImagen("Sprites\\LeopoldNew.png");
 		policia = cargarImagen("Sprites\\Policia.png");
 		fondoNivel2 = cargarImagen("Sprites\\NivelDosFondo.png");
 		fondoStats = cargarImagen("Sprites\\foto-removebg-preview.png");
@@ -50,7 +50,7 @@ namespace Ullyses {
 
 		int altoStephen = (int)((stephen->Height / 4) * 0.75);
 		int altoPolicia = (int)((policia->Height / 4) * 0.75);
-		int altoLeopold = (int)((leopold->Height / 4) * 0.75);
+		int altoLeopold = (int)((leopold->Height / 4));
 
 		int nuevaUbicacionY = alturaFondoNivel2 - altoPantalla;
 
@@ -73,8 +73,10 @@ namespace Ullyses {
 			/* Nº Filas: */             4,
 			/* Nº Columnas: */			8,
 			/* Velocidad: */			40,
-			/* Escala: */				1
+			/* Escala: */				0.9
 		);
+
+		logicaNivel2->iniciarSeguimiento();
 
 		//jugador DERECHA, IZQUIERDA, ARRIBA, ABAJO
 		//Policía 1
@@ -349,5 +351,16 @@ namespace Ullyses {
 
 		timerGame->Enabled = true; // Habilitar el temporizador del juego
 		lblDialogo->Visible = false; // Ocultar el diálogo
-	}
-}
+	};
+
+	void FrmNivel2::InicializarPostScene() {
+		lblHP->Visible = false;
+		lblDialogo->Visible = true;
+		AcasoMostrandoDialogo = true;
+
+		//El label usado en la escena pre-nivel, este, estoy modificando sus propiedades.
+		lblDialogo->Dock = DockStyle::Bottom;
+		lblDialogo->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
+		lblDialogo->Height = 130;
+	};
+};

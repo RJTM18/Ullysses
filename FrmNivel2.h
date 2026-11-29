@@ -65,6 +65,8 @@ namespace Ullyses {
 	private: System::Windows::Forms::Label^ lblDialogo;
 	private: System::Windows::Forms::Timer^ timerDialogo;
 	private: System::Windows::Forms::Label^ lblContinuar;
+	private: System::Windows::Forms::Timer^ timerPostScene;
+	private: System::Windows::Forms::Timer^ timer1;
 	private: System::ComponentModel::IContainer^ components;
 
 
@@ -81,6 +83,8 @@ namespace Ullyses {
 			this->lblHP = (gcnew System::Windows::Forms::Label());
 			this->timerGame = (gcnew System::Windows::Forms::Timer(this->components));
 			this->timerDialogo = (gcnew System::Windows::Forms::Timer(this->components));
+			this->timerPostScene = (gcnew System::Windows::Forms::Timer(this->components));
+			this->timer1 = (gcnew System::Windows::Forms::Timer(this->components));
 			this->pnlSpriteNivel2->SuspendLayout();
 			this->SuspendLayout();
 			// 
@@ -144,6 +148,10 @@ namespace Ullyses {
 			// 
 			this->timerDialogo->Tick += gcnew System::EventHandler(this, &FrmNivel2::TimerDialogo_tick);
 			// 
+			// timerPostScene
+			// 
+			this->timerPostScene->Tick += gcnew System::EventHandler(this, &FrmNivel2::timerPostScene_tick);
+			// 
 			// FrmNivel2
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
@@ -164,6 +172,7 @@ namespace Ullyses {
 		private: Bitmap^ cargarImagen(String^ name);
 		private: void InicializarDialogo();		
 		private: void InicializarJuego();
+		private: void InicializarPostScene();
 
 		private: System::Void FrmNivel2_Load(System::Object^ sender, System::EventArgs^ e) {
 			if (pnlSpriteNivel2->Height <= 0 || pnlSpriteNivel2->Width <= 0) return;
@@ -188,6 +197,7 @@ namespace Ullyses {
 			if (logicaNivel2 == nullptr) return;
 
 			logicaNivel2->moverStephen(teclaPresionada, pnlSpriteNivel2->Width / 2, alturaFondoNivel2);
+			logicaNivel2->moverLeopold();
 			logicaNivel2->moverPolicias(teclaPresionada, pnlSpriteNivel2->Width / 2, alturaFondoNivel2);
 
 			logicaNivel2->actualizarCamara();
@@ -212,9 +222,15 @@ namespace Ullyses {
 			lblHP->Text = "Puntos de vida: " + logicaNivel2->getStephenPuntosVida().ToString();
 
 			if (logicaNivel2->stephenLlegoALaMeta()) {
-				//     timer1->Enabled = false;
+				//     timerGame->Enabled = false;
 				//     // TODO: mensaje de victoria / abrir FrmNivel3 / cerrar este formulario
+					
 			}
+		};
+
+
+		private: System::Void timerPostScene_tick(System::Object^ sender, System::EventArgs^ e) {
+			
 		};
 
 		private: System::Void FrmNivel2_keyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {
@@ -240,5 +256,5 @@ namespace Ullyses {
 			if (e->KeyCode == Keys::Right || e->KeyCode == Keys::D) { if (teclaPresionada == Derecha)	teclaPresionada = Ninguno; }
 		};
 
-	};
+};
 };

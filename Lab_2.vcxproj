@@ -170,6 +170,7 @@
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="GestorPuntajes.h" />
+    <ClInclude Include="HistorialCamino.h" />
     <ClInclude Include="Leopold.h" />
     <ClInclude Include="LeopoldNivel2.h" />
     <ClInclude Include="Nivel1.h" />

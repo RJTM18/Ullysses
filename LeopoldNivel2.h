@@ -1,6 +1,11 @@
 #pragma once
 #include "Sprite.h"
 
+static const int FILA_ABAJO = 0;  // CONFIRMAR con el spritesheet real de Leopold
+static const int FILA_IZQUIERDA = 2;  // CONFIRMAR con el spritesheet real de Leopold
+static const int FILA_DERECHA = 3;  // CONFIRMAR con el spritesheet real de Leopold
+static const int FILA_ARRIBA = 1;  // CONFIRMAR con el spritesheet real de Leopold
+
 class NewLeopold : public Sprite {
 public:
 	NewLeopold(int x, int y, int widthSpriteSheet, int heightSpriteSheet, int rows, int columns, int speed, double scale) :
@@ -8,50 +13,34 @@ public:
 	};
 	~NewLeopold() {};
 
+	virtual void mover(Direccion tecla, int limiteAnchoPantalla, int limiteAltoPantalla) {};
+
 	bool getRecibioImpactoPrevio() { return recibioImpactoPrevio; }
 
-	void mover(Direccion tecla, int WidthScreen, int HeightScreen) override {
-		//movimiento
-		dx = dy = 0;
+	void seguirAStephen(int casillaObjetivoX, int casilaObjetivoY) {
+		animar(casillaObjetivoX, casilaObjetivoY);
 
-		if (tecla == Derecha)	dx = 1;
-		if (tecla == Izquierda) dx = -1;
-		if (tecla == Arriba)	dy = -1;
-		if (tecla == Abajo)		dy = 1;
-
-		x += velocidad * dx;
-		y += velocidad * dy;
-
-		//tamaño del sprite modificado
-		int anchoFrameModificado = (anchoFrame * escala);
-		int altoFrameModificado = (altoFrame * escala);
-
-		const int mitadAnchuraCalle = 500;
-
-		//limites
-		if (x < WidthScreen - mitadAnchuraCalle) x = WidthScreen - mitadAnchuraCalle;
-		if (y < 0) y = 0;
-		if (x > (WidthScreen + mitadAnchuraCalle) - anchoFrameModificado) x = (WidthScreen + mitadAnchuraCalle) - anchoFrameModificado;
-		if (y > HeightScreen - altoFrameModificado) y = HeightScreen - altoFrameModificado;
-
-		animar(tecla);
+		this->x = casillaObjetivoX;
+		this->y = casilaObjetivoY;
 	};
 
-	void animar(Direccion tecla) {
-		if (tecla == Abajo)		indiceY = 0;
-		if (tecla == Izquierda)	indiceY = 1;
-		if (tecla == Derecha)	indiceY = 2;
-		if (tecla == Arriba)	indiceY = 3;
+	void animar(int casillaObjetivoX, int casilaObjetivoY) {
+		int deltaX = casillaObjetivoX - x;
+		int deltaY = casilaObjetivoY - y;
 
-		if (tecla != Ninguno) {
-			indiceX++;
-			if (indiceX >= columnas) indiceX = 0;
+		if (deltaX == 0 && deltaY == 0) {
+			indiceX = 0;
+			return; //quieto 
+		} else {
+			//En caso que el jugador se mueva horizontalmente, delta X varía de valor. Sin embargo delta Y sería una constante: 0. 
+			if (abs(deltaX) >= abs(deltaY)) indiceY = (deltaX > 0) ? FILA_DERECHA : FILA_IZQUIERDA;
+			else { indiceY = (deltaY > 0) ? FILA_ABAJO : FILA_ARRIBA; }
+
+			indiceX = (indiceX + 1) % columnas; 
 		}
-		else { indiceX = 0; }
 	};
 
 private:
-
 	bool recibioImpactoPrevio; //determina si el jugador ha sido impactado previamente 
 
 };

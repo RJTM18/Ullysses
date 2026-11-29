@@ -3,6 +3,7 @@
 #include "Stephen.h"
 #include "LeopoldNivel2.h"
 #include "Policia.h"
+#include "HistorialCamino.h"
 
 class Nivel2{
 public:
@@ -88,6 +89,20 @@ public:
 		stephen->mover(teclaPresionada, WidthScreen, HeightScreen);
 	};
 
+	void iniciarSeguimiento() {
+		if (stephen == nullptr || leopold == nullptr) return;
+		historial.reset(stephen->getX(), stephen->getY());
+		leopold->setX(stephen->getX());   // Leopold arranca apilado sobre Stephen
+		leopold->setY(stephen->getY());
+	};
+
+	void moverLeopold() {
+		if (stephen == nullptr || leopold == nullptr) return;
+		historial.registrarCoordPrevio(stephen->getX(), stephen->getY());
+		HistorialCamino::Coordenada objetivo = historial.obtenerCoordObjetivo(ESPACIADO_SEGUIDOR);
+		leopold->seguirAStephen(objetivo.x, objetivo.y);
+	}
+
 	void moverPolicias(Direccion dicJugador, int WidthScreen, int HeightScreen) {
 		if (escuadronPolicias.empty()) return;
 		for (int i = 0; i < (int)escuadronPolicias.size(); i++) escuadronPolicias[i]->mover(dicJugador, WidthScreen, HeightScreen);
@@ -132,6 +147,10 @@ private:
 	Stephen* stephen;
 	NewLeopold* leopold;
 	std::vector<Policia*> escuadronPolicias;
+
+	//mov Leopold
+	static const int ESPACIADO_SEGUIDOR = 200;
+	HistorialCamino historial;
 
 	//Un vector que contenga las direcciones
 	std::vector<Direccion> Direcciones;

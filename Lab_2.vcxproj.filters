@@ -101,6 +101,9 @@
     <ClInclude Include="LeopoldNivel2.h">
       <Filter>Header Files\Sprites</Filter>
     </ClInclude>
+    <ClInclude Include="HistorialCamino.h">
+      <Filter>Header Files\Logica</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
