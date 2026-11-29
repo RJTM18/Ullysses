@@ -42,6 +42,7 @@ namespace Ullyses {
 		String^ dialogo;
 		int indiceDialogo;
 		bool AcasoMostrandoDialogo; //Acaso == pregunta cerrada
+		bool AcasoNivelTerminado = false;
 
 		ref struct ConfiguracionPolicia {
 			int    velocidad;
@@ -66,7 +67,7 @@ namespace Ullyses {
 	private: System::Windows::Forms::Timer^ timerDialogo;
 	private: System::Windows::Forms::Label^ lblContinuar;
 	private: System::Windows::Forms::Timer^ timerPostScene;
-	private: System::Windows::Forms::Timer^ timer1;
+
 	private: System::ComponentModel::IContainer^ components;
 
 
@@ -84,7 +85,6 @@ namespace Ullyses {
 			this->timerGame = (gcnew System::Windows::Forms::Timer(this->components));
 			this->timerDialogo = (gcnew System::Windows::Forms::Timer(this->components));
 			this->timerPostScene = (gcnew System::Windows::Forms::Timer(this->components));
-			this->timer1 = (gcnew System::Windows::Forms::Timer(this->components));
 			this->pnlSpriteNivel2->SuspendLayout();
 			this->SuspendLayout();
 			// 
@@ -222,15 +222,23 @@ namespace Ullyses {
 			lblHP->Text = "Puntos de vida: " + logicaNivel2->getStephenPuntosVida().ToString();
 
 			if (logicaNivel2->stephenLlegoALaMeta()) {
-				//     timerGame->Enabled = false;
-				//     // TODO: mensaje de victoria / abrir FrmNivel3 / cerrar este formulario
-					
+			    timerGame->Enabled = false;
+				AcasoMostrandoDialogo = true;
+				InicializarPostScene();
 			}
 		};
 
 
 		private: System::Void timerPostScene_tick(System::Object^ sender, System::EventArgs^ e) {
-			
+			if (indiceDialogo < dialogo->Length) {
+				indiceDialogo++;
+				lblDialogo->Text = dialogo->Substring(0, indiceDialogo);
+			}
+			else {
+				timerPostScene->Stop();
+				lblContinuar->Text = L"Presiona Enter para continuar con el nivel 3";
+				lblDialogo->Visible = true;
+			}
 		};
 
 		private: System::Void FrmNivel2_keyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {
@@ -238,7 +246,8 @@ namespace Ullyses {
 				if (e->KeyCode == Keys::Enter) {
 					AcasoMostrandoDialogo = false;
 					teclaPresionada = Ninguno;
-					InicializarJuego();
+					if (!AcasoNivelTerminado) InicializarJuego();
+					else { InicializarPostScene(); }
 				}
 				return;
 			}

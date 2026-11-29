@@ -29,6 +29,7 @@ namespace Ullyses {
 	void FrmNivel2::InicializarJuego() {
 		lblContinuar->Visible = false;
 		lblHP->Visible = true;
+		AcasoNivelTerminado = false;
 
 		stephen = cargarImagen("Sprites\\StephenDedalus.png");
 		leopold = cargarImagen("Sprites\\LeopoldNew.png");
@@ -354,13 +355,17 @@ namespace Ullyses {
 	};
 
 	void FrmNivel2::InicializarPostScene() {
+		indiceDialogo = 0;
 		lblHP->Visible = false;
 		lblDialogo->Visible = true;
 		AcasoMostrandoDialogo = true;
 
 		//El label usado en la escena pre-nivel, este, estoy modificando sus propiedades.
 		lblDialogo->Dock = DockStyle::Bottom;
-		lblDialogo->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
+		lblDialogo->TextAlign = System::Drawing::ContentAlignment::TopCenter;
 		lblDialogo->Height = 130;
+
+		dialogo = L"\u00A1Ganaste el Nivel 2!\r\n\r\n"
+			L"\u00A1Buena suerte con el nivel 3!";
 	};
 };

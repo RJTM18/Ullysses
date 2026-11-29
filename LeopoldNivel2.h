@@ -42,6 +42,5 @@ public:
 
 private:
 	bool recibioImpactoPrevio; //determina si el jugador ha sido impactado previamente 
-
 };
 #pragma once
