@@ -42,7 +42,8 @@ namespace Ullyses {
 		//dialogo
 		String^ dialogo;
 		int indiceDialogo;
-		bool AcasoMostrandoDialogo; //Acaso == pregunta cerrada
+		//Acaso == pregunta cerrada
+		bool AcasoMostrandoDialogo; 
 		bool AcasoNivelTerminado = false;
 
 		ref struct ConfiguracionPolicia {
@@ -127,7 +128,6 @@ namespace Ullyses {
 			this->lblDialogo->Size = System::Drawing::Size(1739, 542);
 			this->lblDialogo->TabIndex = 1;
 			this->lblDialogo->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
-			this->lblDialogo->Click += gcnew System::EventHandler(this, &FrmNivel2::lblDialogo_Click);
 			// 
 			// lblHP
 			// 
@@ -141,7 +141,7 @@ namespace Ullyses {
 			this->lblHP->Name = L"lblHP";
 			this->lblHP->Size = System::Drawing::Size(1739, 62);
 			this->lblHP->TabIndex = 0;
-			this->lblHP->Text = L"Puntos de vida: -";
+			this->lblHP->Text = L"Puntos de confianza: -";
 			this->lblHP->TextAlign = System::Drawing::ContentAlignment::TopCenter;
 			this->lblHP->Visible = false;
 			// 
@@ -210,12 +210,9 @@ namespace Ullyses {
 			Graphics^ canvas = pnlSpriteNivel2->CreateGraphics();
 			BufferedGraphics^ buffer = BufferedGraphicsManager::Current->Allocate(canvas, pnlSpriteNivel2->ClientRectangle);
 
-			lblHP->BackgroundImage = fondoStats;
-
 			logicaNivel2->dibujarFondo(buffer->Graphics, fondoNivel2);
 			logicaNivel2->aplicarCamara(buffer->Graphics);
 			logicaNivel2->dibujarEntidades(buffer->Graphics, stephen, leopold, policia);
-			logicaNivel2->graficarCuadros(buffer->Graphics);
 			logicaNivel2->quitarCamara(buffer->Graphics);
 			buffer->Render(canvas);
 
@@ -224,7 +221,7 @@ namespace Ullyses {
 
 			//verifica en cada tick si jugador impacto con alguna entidad
 			logicaNivel2->impactoJugadorConEntidad();
-			lblHP->Text = "Puntos de vida: " + logicaNivel2->getStephenPuntosVida().ToString();
+			lblHP->Text = "Puntos de confianza: " + logicaNivel2->getStephenPuntosVida().ToString();
 
 			if (logicaNivel2->stephenLlegoALaMeta()) {
 				timerGame->Enabled = false;
@@ -284,7 +281,5 @@ namespace Ullyses {
 			if (e->KeyCode == Keys::Right || e->KeyCode == Keys::D) { if (teclaPresionada == Derecha)	teclaPresionada = Ninguno; }
 		};
 
-private: System::Void lblDialogo_Click(System::Object^ sender, System::EventArgs^ e) {
-}
-};
+	};
 };

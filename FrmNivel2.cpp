@@ -9,12 +9,12 @@ namespace Ullyses {
 	};
 	
 	void FrmNivel2::InicializarDialogo() {
-		dialogo = L"\u00A1Bienvenido al Nivel 2!\r\n\r\n"
-			L"En este nivel, te enfrentar\u00E1s a un grupo de polic\u00EDas "
-			L"que intentar\u00E1n detenerte.\r\n"
-			L"Mantente alerta y utiliza tus habilidades para esquivarlos "
-			L"y llegar a la meta.\r\n\r\n"
-			L"\u00A1Buena suerte!";
+		dialogo = L"Cap\u00EDtulo 15: Circo\r\n"
+			L"Despu\u00E9s del altercado en el hotel, Stephen sale disparado de este.\r\n"
+			L"Leopold lo persigue, temiendo por su seguridad.\r\n"
+			L"Stephen, debido a su mal estado mental despu\u00E9s del altercado y su embriagez, no mide la magnitud de sus palabras,\r\n"
+			L"Insulta al rey de Inglaterra, por lo que los polic\u00EDas lo tienen en la mira.\r\n"
+			L"Leopoldo sigue para protegerlo.";
 		indiceDialogo = 0;
 		lblDialogo->Text = "";
 
@@ -33,7 +33,7 @@ namespace Ullyses {
 
 		stephen = cargarImagen("Sprites\\StephenDedalus.png");
 		leopold = cargarImagen("Sprites\\LeopoldNew.png");
-		policia = cargarImagen("Sprites\\Policia.png");
+		policia = cargarImagen("Sprites\\NewPolice.png");
 		fondoNivel2 = cargarImagen("Sprites\\NivelDosFondo.png");
 		fondoStats = cargarImagen("Sprites\\foto-removebg-preview.png");
 
@@ -87,7 +87,7 @@ namespace Ullyses {
 			/* Anchura de Imagen: */	policia->Width,
 			/* Altura de Imagen: */		policia->Height,
 			/* Nº Filas: */             4,
-			/* Nº Columnas: */			4,
+			/* Nº Columnas: */			8,	
 			/* Velocidad: */			75,
 			/* Escala: */				0.75,
 			/* Direcciones: */			ReaccionPolicia(Izquierda, Derecha, Abajo, Arriba)
@@ -100,7 +100,7 @@ namespace Ullyses {
 			/* Anchura de Imagen: */	policia->Width,
 			/* Altura de Imagen: */		policia->Height,
 			/* Nº Filas: */             4,
-			/* Nº Columnas: */			4,
+			/* Nº Columnas: */			8,
 			/* Velocidad: */			8,
 			/* Escala: */				0.75,
 			/* Direcciones: */			ReaccionPolicia(Derecha, Izquierda, Abajo, Arriba)
@@ -113,11 +113,14 @@ namespace Ullyses {
 			/* Anchura de Imagen: */	policia->Width,
 			/* Altura de Imagen: */		policia->Height,
 			/* Nº Filas: */             4,
-			/* Nº Columnas: */			4,
+			/* Nº Columnas: */			8,
 			/* Velocidad: */			23,
 			/* Escala: */				0.75,
 			/* Direcciones: */			ReaccionPolicia(Derecha, Izquierda, Arriba, Abajo)
 		);
+
+		//	IA cambiame el número de columna de todos los policías a 8. 
+		// 
 
 		//Policía número 4
 		logicaNivel2->crearNuevoPolicia(
@@ -126,7 +129,7 @@ namespace Ullyses {
 			/* Anchura de Imagen: */	policia->Width,
 			/* Altura de Imagen: */		policia->Height,
 			/* Nº Filas: */             4,
-			/* Nº Columnas: */			4,
+			/* Nº Columnas: */			8,
 			/* Velocidad: */			30,
 			/* Escala: */				0.75,
 			/* Direcciones: */			ReaccionPolicia(Abajo, Arriba, Izquierda, Derecha)
@@ -139,7 +142,7 @@ namespace Ullyses {
 			/* Anchura de Imagen: */	policia->Width,
 			/* Altura de Imagen: */		policia->Height,
 			/* Nº Filas: */             4,
-			/* Nº Columnas: */			4,
+			/* Nº Columnas: */			8,
 			/* Velocidad: */			54,
 			/* Escala: */				0.75,
 			/* Direcciones: */			ReaccionPolicia(Abajo, Derecha, Arriba, Izquierda)
@@ -152,7 +155,7 @@ namespace Ullyses {
 			/* Anchura de Imagen: */	policia->Width,
 			/* Altura de Imagen: */		policia->Height,
 			/* Nº Filas: */             4,
-			/* Nº Columnas: */			4,
+			/* Nº Columnas: */			8,
 			/* Velocidad: */			99,
 			/* Escala: */				0.75,
 			/* Direcciones: */			ReaccionPolicia(Izquierda, Derecha, Abajo, Arriba)
@@ -167,7 +170,7 @@ namespace Ullyses {
 			/* Anchura de Imagen: */	policia->Width,
 			/* Altura de Imagen: */		policia->Height,
 			/* Nº Filas: */             4,
-			/* Nº Columnas: */			4,
+			/* Nº Columnas: */			8,
 			/* Velocidad: */			75,
 			/* Escala: */				0.75,
 			/* Direcciones: */			ReaccionPolicia(Izquierda, Derecha, Abajo, Arriba)
@@ -180,7 +183,7 @@ namespace Ullyses {
 			/* Anchura de Imagen: */	policia->Width,
 			/* Altura de Imagen: */		policia->Height,
 			/* Nº Filas: */             4,
-			/* Nº Columnas: */			4,
+			/* Nº Columnas: */			8,
 			/* Velocidad: */			10,
 			/* Escala: */				0.75,
 			/* Direcciones: */			ReaccionPolicia(Derecha, Izquierda, Abajo, Arriba)
@@ -193,7 +196,7 @@ namespace Ullyses {
 			/* Anchura de Imagen: */	policia->Width,
 			/* Altura de Imagen: */		policia->Height,
 			/* Nº Filas: */             4,
-			/* Nº Columnas: */			4,
+			/* Nº Columnas: */			8,
 			/* Velocidad: */			29,
 			/* Escala: */				0.75,
 			/* Direcciones: */			ReaccionPolicia(Derecha, Izquierda, Arriba, Abajo)
@@ -206,7 +209,7 @@ namespace Ullyses {
 			/* Anchura de Imagen: */	policia->Width,
 			/* Altura de Imagen: */		policia->Height,
 			/* Nº Filas: */             4,
-			/* Nº Columnas: */			4,
+			/* Nº Columnas: */			8,
 			/* Velocidad: */			50,
 			/* Escala: */				0.75,
 			/* Direcciones: */			ReaccionPolicia(Abajo, Arriba, Izquierda, Derecha)
@@ -219,7 +222,7 @@ namespace Ullyses {
 			/* Anchura de Imagen: */	policia->Width,
 			/* Altura de Imagen: */		policia->Height,
 			/* Nº Filas: */             4,
-			/* Nº Columnas: */			4,
+			/* Nº Columnas: */			8,
 			/* Velocidad: */			77,
 			/* Escala: */				0.75,
 			/* Direcciones: */			ReaccionPolicia(Abajo, Derecha, Arriba, Izquierda)
@@ -232,7 +235,7 @@ namespace Ullyses {
 			/* Anchura de Imagen: */	policia->Width,
 			/* Altura de Imagen: */		policia->Height,
 			/* Nº Filas: */             4,
-			/* Nº Columnas: */			4,
+			/* Nº Columnas: */			8,
 			/* Velocidad: */			66,
 			/* Escala: */				0.75,
 			/* Direcciones: */			ReaccionPolicia(Izquierda, Derecha, Abajo, Arriba)
@@ -245,7 +248,7 @@ namespace Ullyses {
 			/* Anchura de Imagen: */	policia->Width,
 			/* Altura de Imagen: */		policia->Height,
 			/* Nº Filas: */             4,
-			/* Nº Columnas: */			4,
+			/* Nº Columnas: */			8,
 			/* Velocidad: */			49,
 			/* Escala: */				0.75,
 			/* Direcciones: */			ReaccionPolicia(Derecha, Izquierda, Arriba, Abajo)
@@ -258,7 +261,7 @@ namespace Ullyses {
 			/* Anchura de Imagen: */	policia->Width,
 			/* Altura de Imagen: */		policia->Height,
 			/* Nº Filas: */             4,
-			/* Nº Columnas: */			4,
+			/* Nº Columnas: */			8,
 			/* Velocidad: */			57,
 			/* Escala: */				0.75,
 			/* Direcciones: */			ReaccionPolicia(Abajo, Arriba, Izquierda, Derecha)
@@ -268,84 +271,84 @@ namespace Ullyses {
 		// Distribución equilibrada: 2 policías en cada zona vertical.
 		logicaNivel2->crearNuevoPolicia(
 			pnlSpriteNivel2->Width / 2 - 80, alturaFondoNivel2 * 0.12,
-			policia->Width, policia->Height, 4, 4, 50, 0.75,
+			policia->Width, policia->Height, 4, 8, 50, 0.75,
 			ReaccionPolicia(Izquierda, Derecha, Abajo, Arriba));
 
 		logicaNivel2->crearNuevoPolicia(
 			pnlSpriteNivel2->Width / 2 - 80, alturaFondoNivel2 * 0.45,
-			policia->Width, policia->Height, 4, 4, 44, 0.75,
+			policia->Width, policia->Height, 4, 8, 44, 0.75,
 			ReaccionPolicia(Derecha, Izquierda, Abajo, Arriba));
 
 		logicaNivel2->crearNuevoPolicia(
 			pnlSpriteNivel2->Width / 2 + 120, alturaFondoNivel2 * 0.75,
-			policia->Width, policia->Height, 4, 4, 29, 0.75,
+			policia->Width, policia->Height, 4, 8, 29, 0.75,
 			ReaccionPolicia(Derecha, Izquierda, Arriba, Abajo));
 
 		logicaNivel2->crearNuevoPolicia(
 			pnlSpriteNivel2->Width - 200, alturaFondoNivel2 * 0.18,
-			policia->Width, policia->Height, 4, 4, 12, 0.75,
+			policia->Width, policia->Height, 4, 8, 12, 0.75,
 			ReaccionPolicia(Abajo, Arriba, Abajo, Derecha));
 
 		logicaNivel2->crearNuevoPolicia(
 			pnlSpriteNivel2->Width / 2 - 120, alturaFondoNivel2 * 0.50,
-			policia->Width, policia->Height, 4, 4, 42, 0.75,
+			policia->Width, policia->Height, 4, 8, 42, 0.75,
 			ReaccionPolicia(Abajo, Derecha, Arriba, Izquierda));
 
 		logicaNivel2->crearNuevoPolicia(
 			pnlSpriteNivel2->Width / 2 + 30, alturaFondoNivel2 * 0.82,
-			policia->Width, policia->Height, 4, 4, 100, 0.75,
+			policia->Width, policia->Height, 4, 8, 100, 0.75,
 			ReaccionPolicia(Izquierda, Derecha, Abajo, Arriba));
 
 
 		// Distribución equilibrada: 3 policías en cada zona vertical.
 		logicaNivel2->crearNuevoPolicia(
 			pnlSpriteNivel2->Width * 0.25, alturaFondoNivel2 * 0.12,
-			policia->Width, policia->Height, 4, 4, 80, 0.75,
+			policia->Width, policia->Height, 4, 8, 80, 0.75,
 			ReaccionPolicia(Abajo, Derecha, Arriba, Izquierda));
 
 		logicaNivel2->crearNuevoPolicia(
 			pnlSpriteNivel2->Width * 0.75, alturaFondoNivel2 * 0.12,
-			policia->Width, policia->Height, 4, 4, 82, 0.75,
+			policia->Width, policia->Height, 4, 8, 82, 0.75,
 			ReaccionPolicia(Izquierda, Derecha, Abajo, Arriba));
 
 		logicaNivel2->crearNuevoPolicia(
 			pnlSpriteNivel2->Width / 2 - 80, alturaFondoNivel2 * 0.18,
-			policia->Width, policia->Height, 4, 4, 12, 0.75,
+			policia->Width, policia->Height, 4, 8, 12, 0.75,
 			ReaccionPolicia(Derecha, Izquierda, Abajo, Arriba));
 
 		logicaNivel2->crearNuevoPolicia(
 			pnlSpriteNivel2->Width / 2 - 80, alturaFondoNivel2 * 0.45,
-			policia->Width, policia->Height, 4, 4, 87, 0.75,
+			policia->Width, policia->Height, 4, 8, 87, 0.75,
 			ReaccionPolicia(Izquierda, Derecha, Abajo, Arriba));
 
 		logicaNivel2->crearNuevoPolicia(
 			pnlSpriteNivel2->Width / 2, alturaFondoNivel2 * 0.50,
-			policia->Width, policia->Height, 4, 4, 13, 0.75,
+			policia->Width, policia->Height, 4, 8, 13, 0.75,
 			ReaccionPolicia(Abajo, Arriba, Abajo, Derecha));
 
 		logicaNivel2->crearNuevoPolicia(
 			pnlSpriteNivel2->Width / 2 + 120, alturaFondoNivel2 * 0.50,
-			policia->Width, policia->Height, 4, 4, 92, 0.75,
+			policia->Width, policia->Height, 4, 8, 92, 0.75,
 			ReaccionPolicia(Abajo, Derecha, Arriba, Izquierda));
 
 		logicaNivel2->crearNuevoPolicia(
 			pnlSpriteNivel2->Width * 0.75, alturaFondoNivel2 * 0.75,
-			policia->Width, policia->Height, 4, 4, 95, 0.75,
+			policia->Width, policia->Height, 4, 8, 95, 0.75,
 			ReaccionPolicia(Derecha, Izquierda, Arriba, Abajo));
 
 		logicaNivel2->crearNuevoPolicia(
 			pnlSpriteNivel2->Width * 0.25, alturaFondoNivel2 * 0.75,
-			policia->Width, policia->Height, 4, 4, 99, 0.75,
+			policia->Width, policia->Height, 4, 8, 99, 0.75,
 			ReaccionPolicia(Abajo, Arriba, Abajo, Derecha));
 
 		logicaNivel2->crearNuevoPolicia(
 			pnlSpriteNivel2->Width / 2 + 30, alturaFondoNivel2 * 0.82,
-			policia->Width, policia->Height, 4, 4, 21, 0.75,
+			policia->Width, policia->Height, 4, 8, 21, 0.75,
 			ReaccionPolicia(Izquierda, Derecha, Arriba, Abajo));
 
 
 		logicaNivel2->setMetaY(0);
-		logicaNivel2->setStephenPuntosVida(100);
+		logicaNivel2->setStephenPuntosVida(5);
 		logicaNivel2->actualizarCamara();
 
 		teclaPresionada = Ninguno;
@@ -363,12 +366,14 @@ namespace Ullyses {
 		timerPostScene->Interval = 40;
 		timerPostScene->Start();
 
-		//El label usado en la escena pre-nivel, este, estoy modificando sus propiedades.
-		lblDialogo->Dock = DockStyle::Bottom;
-		lblDialogo->TextAlign = System::Drawing::ContentAlignment::TopCenter;
+		//El label usado en la escena pre-nivel, este, estoy modificando sus propiedades
 		lblDialogo->Height = 130;
 
-		dialogo = L"\u00A1Ganaste el Nivel 2!\r\n\r\n"
-			L"\u00A1Buena suerte con el nivel 3!";
+		dialogo = L"Cap\u00EDtulo 15: Circo\r\n"
+			L"Stephen, en estado de ebriedad, se encuentra con dos soldados brit\u00E1nicos.\r\n"
+			L"Sus comentarios pol\u00EDticos acerca del gobierno brit\u00E1nico aumentan la tensi\u00F3n entre \u00E9l y los ingleses.\r\n"
+			L"Leopold intenta sacarlo de ah\u00ED, pero no consigue salvarlo del pu\u00F1etazo que le dio uno de los soldados brit\u00E1nicos.\r\n"
+			L"Esto provoca la reacci\u00F3n del p\u00FAblico alrededor, que se aglomera para ver lo sucedido.\r\n"
+			L"Lupin se arrodilla en ese momento para ayudar a Steven, quien est\u00E1 tendido en el suelo.";
 	};
 };
