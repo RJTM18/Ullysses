@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "LogicaNivel3.h"
 
 namespace Ullyses {
@@ -13,7 +13,12 @@ namespace Ullyses {
         Bitmap^ imagenMolly;
         Bitmap^ imagenBoylan;
         Bitmap^ imagenPistas;
-        Direccion teclaPresionada;
+        Bitmap^ imagenLeopold;
+        bool* teclasActivas; // Flechas; un ref class no permite bool[5] como campo.
+        bool* teclasAlternas; // WASD.
+        bool pausado, dialogoActivo, ePresionada, espacioPresionado, finalPendiente;
+        String^ textoPantalla;
+        int shakeTicks, vueloTicks, vueloX, vueloY, vueloIndice, cantidadHUD;
         bool esperandoSoltar;
         String^ avisoReto;
         System::Windows::Forms::PictureBox^ pnlSpriteNivel3;
@@ -26,8 +31,17 @@ namespace Ullyses {
     public:
         FrmNivel3(void) {
             logica = nullptr;
-            fondo = imagenMolly = imagenBoylan = imagenPistas = nullptr;
-            teclaPresionada = Ninguno;
+            fondo = imagenMolly = imagenBoylan = imagenPistas = imagenLeopold = nullptr;
+            teclasActivas = new bool[5];
+            teclasAlternas = new bool[5];
+            for (int i = 0; i < 5; i++) {
+                teclasActivas[i] = false;
+                teclasAlternas[i] = false;
+            }
+            pausado = dialogoActivo = ePresionada = espacioPresionado = finalPendiente = false;
+            textoPantalla = L"";
+            shakeTicks = vueloTicks = vueloX = vueloY = vueloIndice = 0;
+            cantidadHUD = 0;
             esperandoSoltar = false;
             avisoReto = L"";
             InitializeComponent();
@@ -35,8 +49,11 @@ namespace Ullyses {
     protected:
         ~FrmNivel3() {
             timer1->Stop();
+            delete[] teclasActivas;
+            delete[] teclasAlternas;
             delete logica;
             delete fondo; delete imagenMolly; delete imagenBoylan; delete imagenPistas;
+            delete imagenLeopold;
             if (components) delete components;
         }
     private:
@@ -64,7 +81,6 @@ namespace Ullyses {
             this->pnlSpriteNivel3->Location = System::Drawing::Point(0, 0);
             this->pnlSpriteNivel3->Name = L"pnlSpriteNivel3";
             this->pnlSpriteNivel3->Size = System::Drawing::Size(1000, 640);
-            this->pnlSpriteNivel3->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
             this->pnlSpriteNivel3->TabIndex = 0;
             this->pnlSpriteNivel3->TabStop = false;
             this->pnlSpriteNivel3->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &FrmNivel3::dibujarNivel);
@@ -79,6 +95,7 @@ namespace Ullyses {
             this->pnlEstadoNivel3->Name = L"pnlEstadoNivel3";
             this->pnlEstadoNivel3->Size = System::Drawing::Size(1000, 80);
             this->pnlEstadoNivel3->TabIndex = 0;
+            this->pnlEstadoNivel3->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &FrmNivel3::dibujarBarra);
             // 
             // lblEstadoNivel3
             // 
@@ -109,6 +126,7 @@ namespace Ullyses {
             this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
             this->ClientSize = System::Drawing::Size(1000, 640);
             this->Controls->Add(this->pnlSpriteNivel3);
+            this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::None;
             this->KeyPreview = true;
             this->Name = L"FrmNivel3";
             this->Text = L"Nivel 3 - Penelope";
@@ -132,40 +150,101 @@ namespace Ullyses {
             try {
                 fondo = cargarImagen(L"DormitorioNivel3.png");
                 imagenMolly = cargarImagen(L"MollyNivel3.png");
-                imagenBoylan = cargarImagen(L"BoylanNivel3.png");
+                imagenBoylan = cargarImagen(L"BoylanAnimado.png");
                 imagenPistas = cargarImagen(L"PistasNivel3.png");
+                imagenLeopold = cargarImagen(L"LeopoldBloom.png");
                 logica = new LogicaNivel3(imagenMolly->Width, imagenMolly->Height,
-                                          imagenBoylan->Width, imagenBoylan->Height);
-                pnlSpriteNivel3->Image = fondo;
+                                          imagenBoylan->Width, imagenBoylan->Height,
+                                          imagenLeopold->Width, imagenLeopold->Height);
+                pnlEstadoNivel3->Invalidate();
             } catch (Exception^ ex) {
-                MessageBox::Show(ex->Message, L"No se puede abrir el nivel 3");
-                this->Close();
+                textoPantalla = ex->Message;
+                finalPendiente = true;
+                pausado = true;
+                pnlSpriteNivel3->Invalidate();
                 return;
             }
-            MessageBox::Show(
-                L"16 de junio de 1904. Molly esta en su dormitorio.\n"
-                L"Toca la partitura, la carta y la flor. En cada recuerdo repite "
-                L"cuatro flechas para ordenarlo. Un error o un encuentro con Boylan "
-                L"reduce tu calma.\n\n"
-                L"Flechas o WASD: mover y resolver. Espacio: alejar a Boylan "
-                L"(solo dos usos y debes esperar entre ellos). "
-                L"Tras los tres recuerdos, vuelve a la puerta de la izquierda.",
-                L"Nivel 3 - Penelope");
-            timer1->Start();
+            mostrarTexto(L"16 de junio de 1904. Molly esta en su dormitorio.\n"
+                L"Busca la partitura, la carta y la flor. Ordena cada recuerdo con "
+                L"cuatro flechas. Boylan te persigue; Espacio lo aleja dos veces. "
+                L"Habla con Leopold (E) y gana 100 de confianza.\n\n"
+                L"Presiona Enter para comenzar.");
+        }
+        Direccion direccionActual() {
+            if (teclasActivas[Arriba] || teclasAlternas[Arriba]) return Arriba;
+            if (teclasActivas[Abajo] || teclasAlternas[Abajo]) return Abajo;
+            if (teclasActivas[Izquierda] || teclasAlternas[Izquierda]) return Izquierda;
+            if (teclasActivas[Derecha] || teclasAlternas[Derecha]) return Derecha;
+            return Ninguno;
+        }
+        Direccion direccionDeTecla(Keys key) {
+            if (key == Keys::Up || key == Keys::W) return Arriba;
+            if (key == Keys::Down || key == Keys::S) return Abajo;
+            if (key == Keys::Left || key == Keys::A) return Izquierda;
+            if (key == Keys::Right || key == Keys::D) return Derecha;
+            return Ninguno;
+        }
+        void mostrarTexto(String^ texto) {
+            pausado = true; timer1->Stop();
+            textoPantalla = texto; pnlSpriteNivel3->Invalidate();
+        }
+        void cerrarTexto() {
+            textoPantalla = L"";
+            for (int i = 0; i < 5; i++) {
+                teclasActivas[i] = false;
+                teclasAlternas[i] = false;
+            }
+            esperandoSoltar = false; pausado = false;
+            if (finalPendiente) {
+                this->DialogResult = logica != nullptr && logica->gano()
+                    ? System::Windows::Forms::DialogResult::OK
+                    : System::Windows::Forms::DialogResult::Cancel;
+                this->Close(); return;
+            }
+            logica->reanudarTiempo();
+            timer1->Start(); pnlSpriteNivel3->Invalidate();
+        }
+        void mostrarDialogo() {
+            if (logica == nullptr || !logica->cercaDeLeopold() ||
+                logica->getRetoActivo() >= 0 || logica->getFlorTicks() > 0)
+                return;
+            dialogoActivo = true;
+            DialogoConfianza d = logica->getDialogo();
+            String^ reaccion = logica->usoLaVoz()
+                ? L"Leopold ha oido a Molly alzar su voz.\n"
+                : logica->getRecuerdos() > 0
+                    ? L"Leopold observa los recuerdos de Molly.\n"
+                    : L"Leopold espera a Molly.\n";
+            mostrarTexto(reaccion + gcnew String(d.pregunta) + L"\n\n"
+                L"1. " + gcnew String(d.opciones[0]) + L"\n"
+                L"2. " + gcnew String(d.opciones[1]) + L"\n"
+                L"3. " + gcnew String(d.opciones[2]) + L"\n\nPulsa 1, 2 o 3.");
         }
         System::Void actualizarNivel(Object^ sender, EventArgs^ e) {
-            if (logica == nullptr) return;
+            if (pausado || logica == nullptr) return;
             int retoAnterior = logica->getRetoActivo();
-            logica->actualizar(teclaPresionada);
+            logica->actualizar(direccionActual());
             if (retoAnterior < 0 && logica->getRetoActivo() >= 0) {
-                teclaPresionada = Ninguno;
+                for (int i = 0; i < 5; i++) {
+                    teclasActivas[i] = false;
+                    teclasAlternas[i] = false;
+                }
                 esperandoSoltar = true;
                 avisoReto = L"";
             }
+            if (logica->consumirGolpe()) shakeTicks = 10;
+            if (shakeTicks > 0) shakeTicks--;
+            if (vueloTicks > 0 && logica->getFlorTicks() == 0) {
+                vueloTicks--;
+                if (vueloTicks == 0 && cantidadHUD < logica->getRecuerdos()) {
+                    cantidadHUD++;
+                    pnlEstadoNivel3->Invalidate();
+                }
+            }
             lblEstadoNivel3->Text = L"PENELOPE  |  Recuerdos " +
                 logica->getRecuerdos().ToString() + L"/3  |  Tiempo " +
-                logica->getTiempo().ToString() + L" s  |  Calma " +
-                logica->getCalma().ToString() + L"/3";
+                logica->getTiempo().ToString() + L" s   Calma " +
+                gcnew String(L'\u2665', logica->getCalma());
             if (logica->getUsosVoz() == 0)
                 lblAccionNivel3->Text = L"Flechas/WASD: mover    Voz agotada";
             else if (logica->getVozEspera() == 0)
@@ -176,45 +255,56 @@ namespace Ullyses {
                     logica->getUsosVoz().ToString() + L" usos, espera " +
                     logica->getVozEspera().ToString() + L" s";
             pnlSpriteNivel3->Invalidate();
-            if (logica->gano()) {
-                timer1->Stop();
-                System::Windows::Forms::DialogResult respuesta = MessageBox::Show(
-                    L"Boylan queda atras como un recuerdo. Molly decide que hacer "
-                    L"con su propia historia.\n\u00BFQuiere responder con su propia voz?",
-                    L"La perspectiva de Molly", MessageBoxButtons::YesNo);
-                logica->registrarDecision(
-                    respuesta == System::Windows::Forms::DialogResult::Yes);
-                String^ cierre = logica->getDecisionesSi() >= 2
-                    ? L"Molly afirma su voz. Los mismos hechos se ven distintos "
-                      L"desde Leopold, Stephen y Molly."
-                    : L"Molly aun duda, pero reconoce que los recuerdos tambien "
-                      L"le pertenecen. Cada mirada cambia lo que sabemos.";
-                MessageBox::Show(
-                    cierre + L"\n\n\u00BFCon cual de los tres personajes te identificaste "
-                    L"mas y por que? \u00BFCambio tu lectura de lo ocurrido?\n\nYOU WIN",
-                    L"Fin del nivel 3");
-                this->Close();
+            if (logica->perdio()) {
+                finalPendiente = true;
+                mostrarTexto(L"Molly pierde la calma o se acaba la noche.\nYOU LOST\nEnter: volver al menu.");
                 return;
             }
-            if (logica->perdio()) {
-                timer1->Stop();
-                MessageBox::Show(L"Molly pierde la calma o se acaba la noche.\nYOU LOST",
-                                 L"Nivel 3");
-                this->Close();
+            if (logica->gano()) {
+                finalPendiente = true;
+                mostrarTexto(L"Molly recupera su voz. Boylan deja de ser solo un enemigo, "
+                    L"y Leopold escucha una historia que no puede contar por ella.\nYOU WIN\nEnter: volver al menu.");
+                return;
             }
         }
         System::Void dibujarNivel(Object^ sender, PaintEventArgs^ e) {
-            if (logica == nullptr || pnlSpriteNivel3->Width <= 0 ||
+            if (pnlSpriteNivel3->Width <= 0 ||
                 pnlSpriteNivel3->Height <= 0) return;
             Graphics^ g = e->Graphics;
             g->InterpolationMode = System::Drawing::Drawing2D::InterpolationMode::NearestNeighbor;
             g->ScaleTransform(pnlSpriteNivel3->Width / 1000.0f,
                               pnlSpriteNivel3->Height / 640.0f);
-            logica->dibujar(g, imagenMolly, imagenBoylan, imagenPistas);
+            if (shakeTicks > 0) g->TranslateTransform(shakeTicks % 2 == 0 ? 3.0f : -3.0f, 0.0f);
+            if (fondo != nullptr) g->DrawImage(fondo, Rectangle(0, 0, 1000, 640));
+            if (logica != nullptr) logica->dibujar(g, imagenMolly, imagenBoylan, imagenPistas, imagenLeopold);
+            if (shakeTicks > 0) g->TranslateTransform(shakeTicks % 2 == 0 ? -3.0f : 3.0f, 0.0f);
             SolidBrush^ sombra = gcnew SolidBrush(Color::FromArgb(200, 25, 17, 30));
             System::Drawing::Font^ titulo = gcnew System::Drawing::Font(L"Segoe UI", 15, FontStyle::Bold);
             System::Drawing::Font^ ayuda = gcnew System::Drawing::Font(L"Segoe UI", 12);
-            if (logica->getRetoActivo() >= 0) {
+            bool hayTexto = textoPantalla != L"";
+            bool revelacion = !hayTexto && logica != nullptr && logica->getFlorTicks() > 0;
+            if (revelacion) {
+                SolidBrush^ dorado = gcnew SolidBrush(Color::FromArgb(75, 255, 196, 40));
+                g->FillRectangle(dorado, 0, 80, 1000, 560); delete dorado;
+                g->FillRectangle(sombra, 155, 260, 690, 105);
+                g->DrawString(L"MI VOZ TAMBIEN CUENTA ESTA HISTORIA", titulo,
+                    Brushes::Gold, 235.0f, 276.0f);
+                g->DrawString(L"El pasado vuelve, pero Molly puede elegir su camino.",
+                    ayuda, Brushes::White, 245.0f, 320.0f);
+            }
+            if (vueloTicks > 0 && !pausado && !revelacion) {
+                int destinoX = (pnlEstadoNivel3->Width - 385 + cantidadHUD * 42 + 18)
+                    * 1000 / pnlSpriteNivel3->Width;
+                int destinoY = 36 * 640 / pnlSpriteNivel3->Height;
+                int x = vueloX + (24 - vueloTicks) * (destinoX - vueloX) / 24;
+                int y = vueloY + (24 - vueloTicks) * (destinoY - vueloY) / 24;
+                int anchoPista = imagenPistas->Width / 3;
+                g->DrawImage(imagenPistas, Rectangle(x, y, 27, 27),
+                    Rectangle(vueloIndice * anchoPista, 0, anchoPista, imagenPistas->Height),
+                    GraphicsUnit::Pixel);
+            }
+            if (logica != nullptr && logica->getRetoActivo() >= 0 && !pausado &&
+                !hayTexto && !revelacion) {
                 g->FillRectangle(sombra, 150, 210, 700, 230);
                 g->DrawString(L"ORDENA EL RECUERDO", titulo, Brushes::White, 320.0f, 230.0f);
                 String^ secuencia = L"";
@@ -231,76 +321,160 @@ namespace Ullyses {
                     logica->getPaso().ToString() + L"/4. Un error resta calma.";
                 g->DrawString(avance, ayuda, Brushes::White, 260.0f, 365.0f);
                 g->DrawString(avisoReto, ayuda, Brushes::OrangeRed, 260.0f, 398.0f);
-            } else if (logica->getRecuerdos() == 3) {
+            } else if (revelacion) {
+                // Durante la revelacion no mostramos indicaciones encima del texto.
+            } else if (logica != nullptr && logica->getAvisoPuerta() && !pausado && !hayTexto) {
+                g->FillRectangle(sombra, 170, 545, 660, 55);
+                g->DrawString(L"La puerta necesita 100 de confianza con Leopold",
+                    ayuda, Brushes::Gold, 245.0f, 560.0f);
+            } else if (logica != nullptr && logica->getRecuerdos() == 3 && !pausado && !hayTexto) {
                 g->FillRectangle(sombra, 245, 550, 510, 52);
                 g->DrawString(L"Vuelve a la puerta izquierda", titulo,
                               Brushes::White, 320.0f, 560.0f);
             }
+            if (logica != nullptr && logica->getRecuerdos() == 3 &&
+                logica->getConfianza() >= 100 && !revelacion && !hayTexto && !pausado)
+                g->DrawString(L"Yo tambi\u00e9n escrib\u00ed cartas que nadie ley\u00f3.", ayuda,
+                    Brushes::White, 490.0f, 520.0f);
+            if (logica != nullptr && logica->cercaDeLeopold() &&
+                logica->getRetoActivo() < 0 && !pausado && !revelacion && !hayTexto) {
+                int x = logica->getLeopoldX() - 65;
+                int y = logica->getLeopoldY() - 30;
+                if (x < 120) x = 120;
+                if (x > 760) x = 760;
+                if (y < 115) y = 115;
+                g->DrawString(L"E: hablar con Leopold", ayuda, Brushes::Gold,
+                    (float)x, (float)y);
+            }
+            if (hayTexto) {
+                bool textoLargo = dialogoActivo || textoPantalla->Length > 170;
+                int y = textoLargo ? 165 : 240;
+                int alto = textoLargo ? 330 : 160;
+                g->FillRectangle(sombra, 90, y, 820, alto);
+                g->DrawRectangle(Pens::Gold, 90, y, 820, alto);
+                g->DrawString(textoPantalla, ayuda, Brushes::White,
+                    RectangleF(112, (float)(y + 24), 775, (float)(alto - 40)));
+            }
             delete ayuda; delete titulo; delete sombra;
         }
+        System::Void dibujarBarra(Object^ sender, PaintEventArgs^ e) {
+            if (logica == nullptr) return;
+            if (imagenPistas != nullptr) {
+                e->Graphics->InterpolationMode = System::Drawing::Drawing2D::InterpolationMode::NearestNeighbor;
+                int anchoPista = imagenPistas->Width / 3;
+                int inicio = pnlEstadoNivel3->Width - 385;
+                for (int i = 0; i < cantidadHUD; i++) {
+                    int indice = logica->getPistaObtenida(i);
+                    e->Graphics->DrawImage(imagenPistas,
+                        Rectangle(inicio + i * 42, 17, 36, 36),
+                        Rectangle(indice * anchoPista, 0, anchoPista, imagenPistas->Height),
+                        GraphicsUnit::Pixel);
+                }
+            }
+            int x = pnlEstadoNivel3->Width - 215;
+            e->Graphics->DrawRectangle(Pens::Gold, x, 20, 190, 22);
+            e->Graphics->FillRectangle(Brushes::Goldenrod, x + 2, 22,
+                186 * logica->getConfianza() / 100, 18);
+            e->Graphics->DrawString(L"Confianza " + logica->getConfianza().ToString() + L"/100",
+                this->Font, Brushes::White, (float)x, 48.0f);
+        }
         System::Void recuerdoCompleto(int indice) {
-            String^ pregunta;
             String^ recuerdo;
             if (indice == 0) {
-                pregunta = L"La partitura recuerda su trabajo como cantante.\n"
-                           L"\u00BFMolly decide recuperar su propia voz?";
                 recuerdo = L"La musica tambien cuenta la historia de Molly.";
             } else if (indice == 1) {
-                pregunta = L"La carta de Boylan guarda una promesa.\n"
-                           L"\u00BFMolly decide leerla con sus propias dudas?";
                 recuerdo = L"Boylan tiene su version; Molly conserva la suya.";
             } else {
-                pregunta = L"La flor trae recuerdos de su juventud.\n"
-                           L"\u00BFMolly decide conservar ese recuerdo?";
                 recuerdo = L"El pasado vuelve, pero Molly puede elegir su camino.";
             }
-            System::Windows::Forms::DialogResult respuesta = MessageBox::Show(
-                pregunta, L"Recuerdo de Molly", MessageBoxButtons::YesNo);
-            logica->registrarDecision(
-                respuesta == System::Windows::Forms::DialogResult::Yes);
-            MessageBox::Show(recuerdo, L"Pensamiento de Molly");
+            vueloTicks = 24;
+            vueloIndice = indice;
+            vueloX = indice == 0 ? 245 : indice == 1 ? 535 : 845;
+            vueloY = indice == 0 ? 355 : indice == 1 ? 385 : 455;
+            lblEstadoNivel3->Text = L"PENELOPE  |  Recuerdos " +
+                logica->getRecuerdos().ToString() + L"/3  |  Tiempo " +
+                logica->getTiempo().ToString() + L" s   Calma " +
+                gcnew String(L'\u2665', logica->getCalma());
+            if (indice != 2) mostrarTexto(recuerdo + L"\n\nEnter: continuar");
+            else pnlSpriteNivel3->Invalidate();
         }
         System::Void teclaAbajo(Object^ sender, KeyEventArgs^ e) {
-            if (logica == nullptr || logica->gano() || logica->perdio()) return;
-            if (e->KeyCode == Keys::Space) {
-                logica->usarVoz();
-                pnlSpriteNivel3->Invalidate();
+            if (pausado) {
+                if (dialogoActivo) {
+                    int opcion = -1;
+                    if (e->KeyCode == Keys::D1 || e->KeyCode == Keys::NumPad1)
+                        opcion = 0;
+                    else if (e->KeyCode == Keys::D2 || e->KeyCode == Keys::NumPad2)
+                        opcion = 1;
+                    else if (e->KeyCode == Keys::D3 || e->KeyCode == Keys::NumPad3)
+                        opcion = 2;
+                    if (opcion >= 0) {
+                        logica->resolverDialogo(opcion);
+                        pnlEstadoNivel3->Invalidate();
+                        dialogoActivo = false;
+                        if (logica->perdio()) {
+                            finalPendiente = true;
+                            mostrarTexto(L"Molly pierde la calma.\nYOU LOST\nEnter: volver al menu.");
+                            return;
+                        }
+                        cerrarTexto();
+                    }
+                } else if (e->KeyCode == Keys::Enter) cerrarTexto();
                 return;
             }
-            Direccion tecla = Ninguno;
-            if (e->KeyCode == Keys::Down || e->KeyCode == Keys::S) tecla = Abajo;
-            if (e->KeyCode == Keys::Up || e->KeyCode == Keys::W) tecla = Arriba;
-            if (e->KeyCode == Keys::Left || e->KeyCode == Keys::A) tecla = Izquierda;
-            if (e->KeyCode == Keys::Right || e->KeyCode == Keys::D) tecla = Derecha;
+            if (logica == nullptr || logica->gano() || logica->perdio()) return;
+            if (e->KeyCode == Keys::E) {
+                if (!ePresionada) {
+                    ePresionada = true;
+                    mostrarDialogo();
+                }
+                return;
+            }
+            if (e->KeyCode == Keys::Space) {
+                if (!espacioPresionado) {
+                    espacioPresionado = true;
+                    if (logica->usarVoz()) pnlSpriteNivel3->Invalidate();
+                }
+                return;
+            }
+            Direccion tecla = direccionDeTecla(e->KeyCode);
             if (logica->getRetoActivo() >= 0) {
                 if (esperandoSoltar || tecla == Ninguno) return;
                 esperandoSoltar = true;
                 int indice = logica->getRetoActivo();
                 int resultado = logica->probarTecla(tecla);
-                if (resultado == -1) avisoReto = L"Orden incorrecto. Intenta de nuevo.";
+                if (resultado == -1) {
+                    avisoReto = L"Orden incorrecto. Intenta de nuevo.";
+                    shakeTicks = 10;
+                }
                 else avisoReto = L"";
                 if (resultado == 2) recuerdoCompleto(indice);
                 if (resultado == -2) {
-                    timer1->Stop();
-                    MessageBox::Show(L"Molly pierde la calma.\nYOU LOST", L"Nivel 3");
-                    this->Close();
+                    finalPendiente = true;
+                    mostrarTexto(L"Molly pierde la calma.\nYOU LOST\nEnter: volver al menu.");
                     return;
                 }
                 pnlSpriteNivel3->Invalidate();
                 return;
             }
-            if (tecla != Ninguno) teclaPresionada = tecla;
+            if (tecla != Ninguno) {
+                bool alternativa = e->KeyCode == Keys::W || e->KeyCode == Keys::A ||
+                    e->KeyCode == Keys::S || e->KeyCode == Keys::D;
+                if (alternativa) teclasAlternas[tecla] = true;
+                else teclasActivas[tecla] = true;
+            }
         }
         System::Void teclaArriba(Object^ sender, KeyEventArgs^ e) {
-            esperandoSoltar = false;
-            if ((e->KeyCode == Keys::Down || e->KeyCode == Keys::S) && teclaPresionada == Abajo)
-                teclaPresionada = Ninguno;
-            if ((e->KeyCode == Keys::Up || e->KeyCode == Keys::W) && teclaPresionada == Arriba)
-                teclaPresionada = Ninguno;
-            if ((e->KeyCode == Keys::Left || e->KeyCode == Keys::A) && teclaPresionada == Izquierda)
-                teclaPresionada = Ninguno;
-            if ((e->KeyCode == Keys::Right || e->KeyCode == Keys::D) && teclaPresionada == Derecha)
-                teclaPresionada = Ninguno;
+            if (e->KeyCode == Keys::E) ePresionada = false;
+            if (e->KeyCode == Keys::Space) espacioPresionado = false;
+            Direccion tecla = direccionDeTecla(e->KeyCode);
+            if (tecla != Ninguno) {
+                esperandoSoltar = false;
+                bool alternativa = e->KeyCode == Keys::W || e->KeyCode == Keys::A ||
+                    e->KeyCode == Keys::S || e->KeyCode == Keys::D;
+                if (alternativa) teclasAlternas[tecla] = false;
+                else teclasActivas[tecla] = false;
+            }
         }
     };
 }
