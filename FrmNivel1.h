@@ -23,6 +23,7 @@ namespace Ullyses {
 		FrmNivel1(void) {
 
 			InitializeComponent();
+			
 			puntuacion = new Puntuacion();
 			timer1->Stop();
 			MostrandoHistoria = true;
@@ -65,6 +66,7 @@ namespace Ullyses {
 		Bitmap^ Leopold;
 		Bitmap^ AutoNegro;
 		Bitmap^ Antisemita;
+		System::Media::SoundPlayer^ musica;
 
 		Direccion TeclaPresionada;
 
@@ -292,6 +294,9 @@ namespace Ullyses {
 		   }
 
 	private: System::Void FrmJuego_Load(System::Object^ sender, System::EventArgs^ e) {
+		musica = gcnew System::Media::SoundPlayer("Musica\\Waterflame-Field-of-Ambush.wav");
+		musica->PlayLooping();
+
 		if (pnlSpriteScreen->Width <= 0 || pnlSpriteScreen->Height <= 0) return;
 		if (juego == nullptr) juego = new Nivel1(100, 0, pnlSpriteScreen->Width, pnlSpriteScreen->Height);
 
@@ -315,22 +320,23 @@ namespace Ullyses {
 
 		
 		int carriles[3] = { 470, 600, 800 };
+
 		for (int i = 0; i < 3; i++)
 		{
 			juego->crearCarro(
-				pnlSpriteScreen->Width + i * 500,
-				carriles[i],
+				pnlSpriteScreen->Width + i * 500 + rand() % 400,
+				carriles[rand() % 3],
 				AutoNegro->Width,
 				AutoNegro->Height,
-				4, 4, 30, 0.8
+				4, 4, 35 + rand() % 21, 0.8
 			);
 
 			juego->crearAntisemita(
-				pnlSpriteScreen->Width + i * 250,
-				carriles[i],
+				pnlSpriteScreen->Width + i * 250 + rand() % 400,
+				carriles[rand() % 3],
 				Antisemita->Width,
 				Antisemita->Height,
-				4, 4, 25, 0.6
+				4, 4, 25 + rand() % 16, 0.6
 			);
 		}
 
@@ -457,6 +463,8 @@ namespace Ullyses {
 				MessageBox::Show("Error al guardar el puntaje");
 			}
 
+			musica->Stop();
+
 
 			this->Close();
 			return;
@@ -466,7 +474,7 @@ namespace Ullyses {
 		{
 			timer1->Stop();
 			MessageBox::Show("Derrota..");
-
+			musica->Stop();
 			this->Close();
 			return;
 		}
@@ -476,6 +484,7 @@ namespace Ullyses {
 	};
 
 	private: System::Void FrmJuego_KeyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {
+		if (juego == nullptr) return;
 		if (e->KeyCode == Keys::Down || e->KeyCode == Keys::S)	TeclaPresionada = Abajo;
 		if (e->KeyCode == Keys::Left || e->KeyCode == Keys::A)	TeclaPresionada = Izquierda;
 		if (e->KeyCode == Keys::Right || e->KeyCode == Keys::D) TeclaPresionada = Derecha;
@@ -552,6 +561,7 @@ namespace Ullyses {
 	};
 
 	private: System::Void FrmJuego_KeyUp(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {
+
 		if (e->KeyCode == Keys::Down || e->KeyCode == Keys::S) { if (TeclaPresionada == Abajo)		TeclaPresionada = Ninguno; }
 		if (e->KeyCode == Keys::Left || e->KeyCode == Keys::A) { if (TeclaPresionada == Izquierda)	TeclaPresionada = Ninguno; }
 		if (e->KeyCode == Keys::Right || e->KeyCode == Keys::D) { if (TeclaPresionada == Derecha)	TeclaPresionada = Ninguno; }

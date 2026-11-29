@@ -340,4 +340,13 @@
         FR//2Q==
 </value>
   </data>
+  <data name="label10.Text" xml:space="preserve">
+    <value>Utilizado como herramienta de apoyo durante el desarrollo del videojuego, facilitando la identificación y corrección de errores, la comprensión de líneas de código y la orientación en la implementación de determinadas funcionalidades.</value>
+  </data>
+  <data name="label11.Text" xml:space="preserve">
+    <value>Utilizado como herramienta de apoyo en el diseño artístico del videojuego, facilitando la elaboración de los primeros bocetos, la creación de personajes y la experimentación con el estilo visual pixel art.</value>
+  </data>
+  <data name="label12.Text" xml:space="preserve">
+    <value>Utilizado como herramienta de inteligencia artificial para apoyar la generación de sprites, el diseño visual de los personajes y la creación de recursos gráficos para los diferentes niveles del videojuego.</value>
+  </data>
 </root>

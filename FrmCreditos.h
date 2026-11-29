@@ -51,6 +51,9 @@ namespace Ullyses {
 	private: System::Windows::Forms::Label^ label8;
 	private: System::Windows::Forms::Label^ label9;
 	private: System::Windows::Forms::PictureBox^ picBorde2;
+	private: System::Windows::Forms::Label^ label10;
+	private: System::Windows::Forms::Label^ label11;
+	private: System::Windows::Forms::Label^ label12;
 
 
 		   /// <summary>
@@ -76,6 +79,9 @@ namespace Ullyses {
 			this->label8 = (gcnew System::Windows::Forms::Label());
 			this->label9 = (gcnew System::Windows::Forms::Label());
 			this->picBorde2 = (gcnew System::Windows::Forms::PictureBox());
+			this->label10 = (gcnew System::Windows::Forms::Label());
+			this->label11 = (gcnew System::Windows::Forms::Label());
+			this->label12 = (gcnew System::Windows::Forms::Label());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picBorde2))->BeginInit();
 			this->SuspendLayout();
 			// 
@@ -223,11 +229,50 @@ namespace Ullyses {
 			this->picBorde2->TabStop = false;
 			this->picBorde2->Click += gcnew System::EventHandler(this, &FrmCreditos::pictureBox1_Click);
 			// 
+			// label10
+			// 
+			this->label10->BackColor = System::Drawing::SystemColors::ActiveCaption;
+			this->label10->Font = (gcnew System::Drawing::Font(L"Modern No. 20", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label10->ForeColor = System::Drawing::SystemColors::ActiveCaptionText;
+			this->label10->Location = System::Drawing::Point(644, 485);
+			this->label10->Name = L"label10";
+			this->label10->Size = System::Drawing::Size(193, 337);
+			this->label10->TabIndex = 14;
+			this->label10->Text = resources->GetString(L"label10.Text");
+			// 
+			// label11
+			// 
+			this->label11->BackColor = System::Drawing::SystemColors::ActiveCaption;
+			this->label11->Font = (gcnew System::Drawing::Font(L"Modern No. 20", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label11->ForeColor = System::Drawing::SystemColors::ActiveCaptionText;
+			this->label11->Location = System::Drawing::Point(843, 485);
+			this->label11->Name = L"label11";
+			this->label11->Size = System::Drawing::Size(193, 301);
+			this->label11->TabIndex = 15;
+			this->label11->Text = resources->GetString(L"label11.Text");
+			// 
+			// label12
+			// 
+			this->label12->BackColor = System::Drawing::SystemColors::ActiveCaption;
+			this->label12->Font = (gcnew System::Drawing::Font(L"Modern No. 20", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label12->ForeColor = System::Drawing::SystemColors::ActiveCaptionText;
+			this->label12->Location = System::Drawing::Point(1042, 485);
+			this->label12->Name = L"label12";
+			this->label12->Size = System::Drawing::Size(168, 381);
+			this->label12->TabIndex = 16;
+			this->label12->Text = resources->GetString(L"label12.Text");
+			// 
 			// FrmCreditos
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->ClientSize = System::Drawing::Size(1844, 977);
+			this->Controls->Add(this->label12);
+			this->Controls->Add(this->label11);
+			this->Controls->Add(this->label10);
 			this->Controls->Add(this->label2);
 			this->Controls->Add(this->label1);
 			this->Controls->Add(this->label9);
@@ -265,7 +310,7 @@ namespace Ullyses {
 				(this->ClientSize.Height - picBorde2->Height) / 2
 			);
 			//recorre los labels para poder ordenarlos, es parte del diseño
-			for (int i = 1; i <= 9; i++)
+			for (int i = 1; i <= 12; i++)
 			{
 				Label^ lbl = (Label^)this->Controls["label" + i.ToString()];
 
