@@ -1,5 +1,6 @@
 #pragma once
 #include "Nivel2.h"
+#include "FrmNivel3.h"
 
 namespace Ullyses {
 
@@ -224,6 +225,7 @@ namespace Ullyses {
 			if (logicaNivel2->stephenLlegoALaMeta()) {
 			    timerGame->Enabled = false;
 				AcasoMostrandoDialogo = true;
+				AcasoNivelTerminado = true;
 				InicializarPostScene();
 			}
 		};
@@ -247,7 +249,12 @@ namespace Ullyses {
 					AcasoMostrandoDialogo = false;
 					teclaPresionada = Ninguno;
 					if (!AcasoNivelTerminado) InicializarJuego();
-					else { InicializarPostScene(); }
+					else { 
+						Ullyses::FrmNivel3^ nivel3 = gcnew Ullyses::FrmNivel3();
+						this->Hide();
+						nivel3->ShowDialog();
+						this->Close();
+					} //aca iniciar nivel 3
 				}
 				return;
 			}

@@ -7,7 +7,7 @@
 
 class Nivel2{
 public:
-	Nivel2(int anchoPantalla, int altoPantalla) : anchoPantallaSprite(anchoPantalla), altoPantallaSprite(altoPantalla), stephen(nullptr), leopold(nullptr) {};
+	Nivel2(int anchoPantalla, int altoPantalla) : anchoPantallaSprite(anchoPantalla), altoPantallaSprite(altoPantalla), stephen(nullptr), leopold(nullptr), metaY(0) {};
 	~Nivel2() { 
 		delete stephen; 
 		delete leopold;

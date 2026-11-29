@@ -358,7 +358,10 @@ namespace Ullyses {
 		indiceDialogo = 0;
 		lblHP->Visible = false;
 		lblDialogo->Visible = true;
-		AcasoMostrandoDialogo = true;
+		lblDialogo->Text = L"";
+
+		timerPostScene->Interval = 40;
+		timerPostScene->Start();
 
 		//El label usado en la escena pre-nivel, este, estoy modificando sus propiedades.
 		lblDialogo->Dock = DockStyle::Bottom;
