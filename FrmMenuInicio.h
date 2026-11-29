@@ -276,10 +276,20 @@ namespace Ullyses {
 	    }
 
 		private: System::Void btnJugar_Click(System::Object^ sender, System::EventArgs^ e) {
-			Ullyses::FrmNivel1^ nivel1 = gcnew Ullyses::FrmNivel1();
 
 			this->Hide();
-			nivel1->ShowDialog();
+
+			FrmNivel1^ nivel1 = gcnew FrmNivel1();
+			if (nivel1->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+
+				FrmNivel2^ nivel2 = gcnew FrmNivel2();
+				if (nivel2->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+
+					FrmNivel3^ nivel3 = gcnew FrmNivel3();
+					nivel3->ShowDialog();
+				}
+			}
+
 			this->Show();
 		};
 

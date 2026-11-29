@@ -96,18 +96,19 @@ namespace Ullyses {
 			this->pnlSpriteNivel2->Controls->Add(this->lblHP);
 			this->pnlSpriteNivel2->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->pnlSpriteNivel2->Location = System::Drawing::Point(0, 0);
-			this->pnlSpriteNivel2->Margin = System::Windows::Forms::Padding(4);
+			this->pnlSpriteNivel2->Margin = System::Windows::Forms::Padding(5, 5, 5, 5);
 			this->pnlSpriteNivel2->Name = L"pnlSpriteNivel2";
-			this->pnlSpriteNivel2->Size = System::Drawing::Size(1304, 491);
+			this->pnlSpriteNivel2->Size = System::Drawing::Size(1739, 604);
 			this->pnlSpriteNivel2->TabIndex = 0;
 			// 
 			// lblContinuar
 			// 
 			this->lblContinuar->Dock = System::Windows::Forms::DockStyle::Bottom;
 			this->lblContinuar->ForeColor = System::Drawing::SystemColors::ControlDark;
-			this->lblContinuar->Location = System::Drawing::Point(0, 468);
+			this->lblContinuar->Location = System::Drawing::Point(0, 576);
+			this->lblContinuar->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->lblContinuar->Name = L"lblContinuar";
-			this->lblContinuar->Size = System::Drawing::Size(1304, 23);
+			this->lblContinuar->Size = System::Drawing::Size(1739, 28);
 			this->lblContinuar->TabIndex = 2;
 			this->lblContinuar->Text = L"Presiona Enter para continuar";
 			this->lblContinuar->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
@@ -119,11 +120,13 @@ namespace Ullyses {
 			this->lblDialogo->Font = (gcnew System::Drawing::Font(L"Mongolian Baiti", 30, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lblDialogo->ForeColor = System::Drawing::SystemColors::ButtonFace;
-			this->lblDialogo->Location = System::Drawing::Point(0, 50);
+			this->lblDialogo->Location = System::Drawing::Point(0, 62);
+			this->lblDialogo->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->lblDialogo->Name = L"lblDialogo";
-			this->lblDialogo->Size = System::Drawing::Size(1304, 441);
+			this->lblDialogo->Size = System::Drawing::Size(1739, 542);
 			this->lblDialogo->TabIndex = 1;
 			this->lblDialogo->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
+			this->lblDialogo->Click += gcnew System::EventHandler(this, &FrmNivel2::lblDialogo_Click);
 			// 
 			// lblHP
 			// 
@@ -133,8 +136,9 @@ namespace Ullyses {
 			this->lblHP->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(192)),
 				static_cast<System::Int32>(static_cast<System::Byte>(192)));
 			this->lblHP->Location = System::Drawing::Point(0, 0);
+			this->lblHP->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->lblHP->Name = L"lblHP";
-			this->lblHP->Size = System::Drawing::Size(1304, 50);
+			this->lblHP->Size = System::Drawing::Size(1739, 62);
 			this->lblHP->TabIndex = 0;
 			this->lblHP->Text = L"Puntos de vida: -";
 			this->lblHP->TextAlign = System::Drawing::ContentAlignment::TopCenter;
@@ -154,11 +158,11 @@ namespace Ullyses {
 			// 
 			// FrmNivel2
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(1304, 491);
+			this->ClientSize = System::Drawing::Size(1739, 604);
 			this->Controls->Add(this->pnlSpriteNivel2);
-			this->Margin = System::Windows::Forms::Padding(2);
+			this->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->Name = L"FrmNivel2";
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
 			this->Load += gcnew System::EventHandler(this, &FrmNivel2::FrmNivel2_Load);
@@ -222,7 +226,8 @@ namespace Ullyses {
 			lblHP->Text = "Puntos de vida: " + logicaNivel2->getStephenPuntosVida().ToString();
 
 			if (logicaNivel2->stephenLlegoALaMeta()) {
-			    timerGame->Enabled = false;
+				timerGame->Enabled = false;
+				AcasoNivelTerminado = true;      
 				AcasoMostrandoDialogo = true;
 				InicializarPostScene();
 			}
@@ -244,10 +249,16 @@ namespace Ullyses {
 		private: System::Void FrmNivel2_keyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {
 			if (AcasoMostrandoDialogo) {
 				if (e->KeyCode == Keys::Enter) {
+					
+					if (AcasoNivelTerminado) {
+						if (timerPostScene->Enabled) return;   
+						this->DialogResult = System::Windows::Forms::DialogResult::OK;
+						this->Close();
+						return;
+					}
 					AcasoMostrandoDialogo = false;
 					teclaPresionada = Ninguno;
-					if (!AcasoNivelTerminado) InicializarJuego();
-					else { InicializarPostScene(); }
+					InicializarJuego();
 				}
 				return;
 			}
@@ -265,5 +276,7 @@ namespace Ullyses {
 			if (e->KeyCode == Keys::Right || e->KeyCode == Keys::D) { if (teclaPresionada == Derecha)	teclaPresionada = Ninguno; }
 		};
 
+private: System::Void lblDialogo_Click(System::Object^ sender, System::EventArgs^ e) {
+}
 };
 };

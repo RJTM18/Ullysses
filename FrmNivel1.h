@@ -464,8 +464,7 @@ namespace Ullyses {
 			}
 
 			musica->Stop();
-
-
+			this->DialogResult = System::Windows::Forms::DialogResult::OK;  
 			this->Close();
 			return;
 		}
@@ -475,6 +474,7 @@ namespace Ullyses {
 			timer1->Stop();
 			MessageBox::Show("Derrota..");
 			musica->Stop();
+			this->DialogResult = System::Windows::Forms::DialogResult::Cancel; 
 			this->Close();
 			return;
 		}
