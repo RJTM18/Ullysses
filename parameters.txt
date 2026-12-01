@@ -1,1 +1,27 @@
-https://www.youtube.com/watch?v=v-BPlPzq9rs 
+ConfianzaInicial 100
+MetrosIniciales 0
+MetrosObjetivo 600
+VelocidadLeopold 20
+CantidadCarros 3
+CantidadAntisemitas 3
+DanioColision 10
+Conversacion1 200
+Conversacion2 450
+
+//Nivel 2
+Nª policías: 29
+velocidad de policías: rango(0, 100)
+Nª columnas todos los sprites: 8
+Nª filas todos los sprites: 4
+ // después de llegar a la meta: lblDialogo->Height = 130;
+
+//Nivel3
+TiempoInicialNivel3 120
+CalmaIniciaNivel3 3
+ConfianzaInicialNivel3 0
+ConfianzaObjetivoNivel3 100
+CantidadRecuerdosNivel3 3
+UsosVozNivel3 2
+EsperaVozNivel3 7
+VelocidadBoylanCon1Recuerdo 3
+VelocidadBoylanCon2Recuerdos 4

@@ -3,3 +3,12 @@ VelocidadLeopold 20
 CantidadCarros 3
 CantidadAntisemitas 3
 MetrosObjetivo 600
+TiempoInicialNivel3 120
+CalmaIniciaNivel3 3
+ConfianzaInicialNivel3 0
+ConfianzaObjetivoNivel3 100
+CantidadRecuerdosNivel3 3
+UsosVozNivel3 2
+EsperaVozNivel3 7
+VelocidadBoylanCon1Recuerdo 3
+VelocidadBoylanCon2Recuerdos 4
