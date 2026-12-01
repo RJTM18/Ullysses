@@ -1,16 +1,1 @@
-ConfianzaInicial 100
-MetrosIniciales 0
-MetrosObjetivo 600
-VelocidadLeopold 20
-CantidadCarros 3
-CantidadAntisemitas 3
-DanioColision 10
-Conversacion1 200
-Conversacion2 450
-
-//Nivel 2
-Nª policías: 29
-velocidad de policías: rango(0, 100)
-Nª columnas todos los sprites: 8
-Nª filas todos los sprites: 4
- // después de llegar a la meta: lblDialogo->Height = 130;
+https://www.youtube.com/watch?v=v-BPlPzq9rs 
